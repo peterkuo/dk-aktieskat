@@ -46,3 +46,11 @@
 
 - **待 GH 發布員執行**：建倉 `dk-aktieskat`、推送 `main`、啟用 GitHub Pages、線上頁面煙霧驗證與投遞 `directory-queue`。
 - **法規年度巡檢**：`LAW_META.reviewDue = '2026-12-31'`；2027 年初應依 Skattestyrelsen 最新公告更新 2027 年 *progressionsgrænse* 與 *ASK indskudsloft*（未更新前畫面將自動顯示低調黃條並維持開放試算）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T20:02:08.555Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/dk-aktieskat（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/dk-aktieskat/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs dk-aktieskat --sync --queue` 投遞至 `webApps` 待合批收錄。
