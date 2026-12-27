@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="DK">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="dk-aktieskat — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#1e3a31">
+  <meta name="description" content="Compare Denmark share income tax (27% / 42%, doubled for spouses) vs Aktiesparekonto (ASK 17% lagerbeskatning, DKK 166,200 / 174,200 cap). 100% local and offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="dk-aktieskat">
-  <meta property="og:description" content="dk-aktieskat — a simple offline counter for phones, tablets and desktops.">
-  <title>dk-aktieskat</title>
+  <meta property="og:title" content="DK Aktieskat vs ASK 17%">
+  <meta property="og:description" content="Compare Danish Aktieindkomstskat (27% / 42%) against Aktiesparekonto (ASK 17% lagerbeskatning) offline.">
+  <title>DK Aktieskat vs ASK 17%</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -25,28 +26,323 @@
 </head>
 <body>
   <main>
-    <header>
-      <strong dir="ltr">dk-aktieskat</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="app-header">
+      <div class="brand">
+        <strong data-text="appTitle">DK Aktieskat vs ASK 17%</strong>
+        <span class="region-pill" dir="ltr" data-text="regionPill">DK</span>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Rules" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4m0 3.2v.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="lawReviewText"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCompare" type="button" role="tab" aria-selected="true" aria-controls="panelInputs" data-text="tabCompare">Compare</button>
+      <button id="tabDetails" type="button" role="tab" aria-selected="false" aria-controls="panelResults" data-text="tabDetails">Breakdown</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelInputs" class="panel is-active" aria-labelledby="tabCompare">
+        <div id="mobileVerdictStrip" class="card mobile-verdict">
+          <div class="mv-top">
+            <span id="mvBadge" class="winner-pill">ASK 17% leads</span>
+            <span id="mvMeta" class="muted num" dir="ltr">10 yr · 8.0%/yr</span>
+          </div>
+          <div class="mv-main">
+            <strong id="mvDiff" class="mv-diff num" dir="ltr">+0 kr.</strong>
+            <span id="mvSub" class="mv-sub"></span>
+          </div>
+          <div class="mv-kpis num">
+            <div><span>ASK 17%</span><strong id="mvAskNet" dir="ltr">0 kr.</strong></div>
+            <div><span>Frie 27/42%</span><strong id="mvFrieNet" dir="ltr">0 kr.</strong></div>
+          </div>
+          <div class="mv-actions">
+            <button id="mobileShareBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-text="share">Share comparison</span>
+            </button>
+            <button id="goDetailsBtn" type="button" class="btn-primary" data-text="tabDetails">Breakdown</button>
+          </div>
+        </div>
+
+        <div class="card inputs-card">
+          <div class="card-head">
+            <h1 class="card-title" data-text="secInputs">Investment &amp; Tax Profile</h1>
+            <span class="region-tag" data-text="regionBanner">Denmark rules (Skattestyrelsen 2025–2026)</span>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="taxYearLabel">Tax year</span>
+            <div class="seg-row" role="group">
+              <button id="year2025Btn" type="button" class="seg-btn" data-year="2025" aria-pressed="false" data-text="taxYear2025">2025 (67.5k / 166.2k)</button>
+              <button id="year2026Btn" type="button" class="seg-btn" data-year="2026" aria-pressed="true" data-text="taxYear2026">2026 (79.4k / 174.2k)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="statusLabel">Filing status</span>
+            <div class="seg-row" role="group">
+              <button id="statusSingleBtn" type="button" class="seg-btn" data-married="false" aria-pressed="true" data-text="statusSingle">Single (1× bracket)</button>
+              <button id="statusMarriedBtn" type="button" class="seg-btn" data-married="true" aria-pressed="false" data-text="statusMarried">Married (2× bracket)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="principalInput" class="field-label" data-text="principalLabel">Investment amount (DKK)</label>
+              <span id="principalHint" class="hint-inline num"></span>
+            </div>
+            <div class="input-unit">
+              <input id="principalInput" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" value="150000">
+              <span class="unit-tag" dir="ltr">DKK</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Preset investment amounts">
+              <button type="button" class="chip-btn" data-principal="50000" dir="ltr">50k</button>
+              <button type="button" class="chip-btn" data-principal="166200" dir="ltr">166.2k</button>
+              <button type="button" class="chip-btn" data-principal="174200" dir="ltr">174.2k</button>
+              <button type="button" class="chip-btn" data-principal="300000" dir="ltr">300k</button>
+            </div>
+          </div>
+
+          <div class="two-fields">
+            <div class="field">
+              <label for="returnInput" class="field-label" data-text="returnLabel">Annual return (%)</label>
+              <div class="input-unit">
+                <input id="returnInput" type="number" inputmode="decimal" step="0.5" min="-50" max="50" size="1" dir="ltr" value="8">
+                <span class="unit-tag" dir="ltr">%</span>
+              </div>
+              <div class="preset-row" role="group" aria-label="Return presets">
+                <button type="button" class="chip-btn" data-return="5" dir="ltr">5%</button>
+                <button type="button" class="chip-btn" data-return="8" dir="ltr">8%</button>
+                <button type="button" class="chip-btn" data-return="10" dir="ltr">10%</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="yearsInput" class="field-label" data-text="yearsLabel">Horizon (years)</label>
+              <div class="input-unit">
+                <input id="yearsInput" type="number" inputmode="numeric" step="1" min="1" max="30" size="1" dir="ltr" value="10">
+                <span class="unit-tag" dir="ltr">yr</span>
+              </div>
+              <div class="preset-row" role="group" aria-label="Horizon presets">
+                <button type="button" class="chip-btn" data-years="1" dir="ltr">1y</button>
+                <button type="button" class="chip-btn" data-years="5" dir="ltr">5y</button>
+                <button type="button" class="chip-btn" data-years="10" dir="ltr">10y</button>
+                <button type="button" class="chip-btn" data-years="20" dir="ltr">20y</button>
+              </div>
+            </div>
+          </div>
+
+          <details id="advancedSec" class="adv-sec">
+            <summary data-text="advancedSummary">Advanced parameters &amp; exemptions</summary>
+            <div class="adv-body">
+              <div class="field">
+                <label for="otherIncomeInput" class="field-label" data-text="otherIncomeLabel">Other share income this year (DKK)</label>
+                <div class="input-unit">
+                  <input id="otherIncomeInput" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" value="0">
+                  <span class="unit-tag" dir="ltr">DKK</span>
+                </div>
+                <small class="muted" data-text="otherIncomeHint"></small>
+              </div>
+
+              <div class="field">
+                <label for="usedAskInput" class="field-label" data-text="usedAskLabel">Existing ASK net deposits used (DKK)</label>
+                <div class="input-unit">
+                  <input id="usedAskInput" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" value="0">
+                  <span class="unit-tag" dir="ltr">DKK</span>
+                </div>
+                <small class="muted" data-text="usedAskHint"></small>
+              </div>
+
+              <div class="field">
+                <span class="field-label" data-text="frieModeLabel">Frie midler taxation</span>
+                <div class="seg-row" role="group">
+                  <button id="frieRealBtn" type="button" class="seg-btn" data-friemode="realisation" aria-pressed="true" data-text="frieModeRealisation">Realisation (tax at sale)</button>
+                  <button id="frieLagerBtn" type="button" class="seg-btn" data-friemode="lager" aria-pressed="false" data-text="frieModeLager">Lager (annual mark-to-market)</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="panel-actions">
+            <button id="loadSampleBtn" type="button" class="btn-secondary" data-text="loadSample">Load sample</button>
+            <button id="resetBtn" type="button" class="btn-ghost-danger" data-text="reset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelResults" class="panel" aria-labelledby="tabDetails">
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-top">
+            <span id="winnerBadge" class="winner-pill">ASK 17% leads</span>
+            <span id="heroMeta" class="muted num" dir="ltr">10 yr · 8.0%/yr · 2026 rules</span>
+          </div>
+          <div class="hero-headline">
+            <output id="heroDiff" class="hero-diff num" dir="ltr">+0 kr.</output>
+            <p id="heroSub" class="hero-sub"></p>
+          </div>
+          <p id="overflowNote" class="overflow-note" hidden></p>
+
+          <div class="compare-grid">
+            <div class="strategy-box is-ask">
+              <div class="sb-head">
+                <span id="askBoxTitle" class="sb-title" data-text="cardAskTitle">Max ASK (17% lager)</span>
+                <span class="rate-badge is-ask" dir="ltr">17%</span>
+              </div>
+              <div class="sb-main num" id="askNetOut" dir="ltr">0 kr.</div>
+              <dl class="sb-dl num">
+                <div><dt data-text="lblNetGain">Net gain</dt><dd id="askNetGainOut" dir="ltr">0 kr.</dd></div>
+                <div><dt data-text="lblTotalTax">Total tax paid</dt><dd id="askTaxOut" dir="ltr">0 kr.</dd></div>
+                <div><dt data-text="lblEffRate">Eff. tax on gain</dt><dd id="askEffOut" dir="ltr">0.0%</dd></div>
+              </dl>
+            </div>
+
+            <div class="strategy-box is-frie">
+              <div class="sb-head">
+                <span class="sb-title" data-text="cardFrieTitle">100% Frie midler (27% / 42%)</span>
+                <span class="rate-badge" dir="ltr">27/42%</span>
+              </div>
+              <div class="sb-main num" id="frieNetOut" dir="ltr">0 kr.</div>
+              <dl class="sb-dl num">
+                <div><dt data-text="lblNetGain">Net gain</dt><dd id="frieNetGainOut" dir="ltr">0 kr.</dd></div>
+                <div><dt data-text="lblTotalTax">Total tax paid</dt><dd id="frieTaxOut" dir="ltr">0 kr.</dd></div>
+                <div><dt data-text="lblEffRate">Eff. tax on gain</dt><dd id="frieEffOut" dir="ltr">0.0%</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-text="share">Share comparison</span>
+            </button>
+            <button id="copySummaryBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span data-text="copySummary">Copy summary</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span data-text="printA4">Print A4</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-text="exportCsv">Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card breakdown-card">
+          <div class="viz-head">
+            <h2 id="barChartTitle" class="card-subtitle">After-tax breakdown</h2>
+            <div class="legend">
+              <span><i class="swatch is-ask"></i><span data-text="legendNet">Principal + Net gain</span></span>
+              <span><i class="swatch is-tax"></i><span data-text="legendTax">Tax paid</span></span>
+            </div>
+          </div>
+
+          <div class="viz-bars">
+            <div class="viz-row">
+              <div class="viz-row-head">
+                <span class="viz-lbl">ASK 17%</span>
+                <strong id="svgAskVal" class="viz-val num" dir="ltr"></strong>
+              </div>
+              <div class="svg-bar-wrap">
+                <svg class="comp-svg" viewBox="0 0 560 14" preserveAspectRatio="none" role="img" aria-label="ASK 17% tax bar">
+                  <rect x="0" y="0" width="560" height="14" class="svg-track"/>
+                  <rect id="svgAskNet" x="0" y="0" width="400" height="14" class="svg-ask"/>
+                  <rect id="svgAskTax" x="400" y="0" width="60" height="14" class="svg-tax"/>
+                </svg>
+              </div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-row-head">
+                <span class="viz-lbl">Frie 27/42%</span>
+                <strong id="svgFrieVal" class="viz-val num" dir="ltr"></strong>
+              </div>
+              <div class="svg-bar-wrap">
+                <svg class="comp-svg" viewBox="0 0 560 14" preserveAspectRatio="none" role="img" aria-label="Frie 27/42% tax bar">
+                  <rect x="0" y="0" width="560" height="14" class="svg-track"/>
+                  <rect id="svgFrieNet" x="0" y="0" width="370" height="14" class="svg-frie"/>
+                  <rect id="svgFrieTax" x="370" y="0" width="90" height="14" class="svg-tax"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="meters">
+            <div class="meter-row">
+              <div class="meter-top">
+                <span id="askCapLabel">ASK deposit cap</span>
+                <span id="askCapMeta" class="num" dir="ltr">0 / 174.200 kr.</span>
+              </div>
+              <div class="bar-track" aria-hidden="true"><div id="askCapBar" class="bar-fill is-ask"></div></div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-top">
+                <span id="bracketLabel">27% bracket</span>
+                <span id="bracketMeta" class="num" dir="ltr">0 / 79.400 kr.</span>
+              </div>
+              <div class="bar-track" aria-hidden="true"><div id="bracketBar" class="bar-fill is-frie"></div></div>
+              <small id="bracketSplit" class="muted num"></small>
+            </div>
+          </div>
+
+          <div class="one-year-strip">
+            <strong id="oneYearTitle"></strong>
+            <span id="oneYearText" class="num"></span>
+          </div>
+        </div>
+
+        <div class="card schedule-card">
+          <div class="sched-head">
+            <h2 class="card-subtitle" data-text="scheduleTitle">Year-by-year net projection</h2>
+            <button id="toggleScheduleBtn" type="button" class="btn-link" data-text="toggleAllYears">Show all years</button>
+          </div>
+          <div class="table-wrap">
+            <table class="sched-table">
+              <thead>
+                <tr>
+                  <th data-text="colYear">Year</th>
+                  <th class="num" data-text="colGross">Pre-tax</th>
+                  <th class="num" data-text="colAsk">Max ASK net</th>
+                  <th class="num" data-text="colFrie">Frie net</th>
+                  <th class="num" data-text="colDiff">ASK edge</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <p id="disclaimerInline" class="disclaimer" data-text="disclaimerInline"></p>
   </main>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+
     <div class="lang-row">
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <div class="guide-body">
+      <h3 data-text="guideTitle">Denmark Share Tax Guide (2025–2026)</h3>
+      <p data-text="guideRule1"></p>
+      <p data-text="guideRule2"></p>
+      <p class="disclaimer" data-text="guideDisclaimer"></p>
+    </div>
+
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -68,6 +364,7 @@
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
@@ -77,6 +374,10 @@
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
 </body>
 </html>

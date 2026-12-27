@@ -22,4 +22,6 @@
 
 ## 本專案特有需求
 
-由接手 AI 依需求填入。
+- 分類：**(A) 類硬法規／硬格式地區限定 App**（`data-region="DK"`，僅適用丹麥 Skattestyrelsen 股票所得稅 27%/42% 與 Aktiesparekonto ASK 17% 帳戶規則）。
+- 語系：Beta 期雙語 `[da, en]`（不支援語系一律嚴格回退 `en`）；摘除 Beta 轉正式版時補齊全 18 語系 UI。
+- 法規維護：`calc.js` 導出標準 `LAW_META`（`region: 'DK'`、`taxYear: '2025-2026'`、`reviewDue: '2026-12-31'`），金額一律以整數 øre 運算、`Date.UTC()` 比對到期日。

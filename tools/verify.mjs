@@ -9,6 +9,7 @@ import { isAllowedPreviewFile } from './preview.mjs';
 import { validateDirectoryNames } from './directory-names.mjs';
 
 const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
+const calc = createRequire(import.meta.url)('../calc.js');
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 
 test('manual update instructions require a visible update control', () => {
@@ -19,17 +20,89 @@ test('manual update instructions require a visible update control', () => {
   assert.doesNotMatch(read('offline.html'), /data-text="(?:updates|browserUpdates|downloadHelp)"/);
 });
 
-test('18 languages, complete labels and primary language fallback', () => {
-  assert.equal(Object.keys(messages).length,18);
+test('(A) DK region-locked UI supports da and en with strict primary fallback', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['da', 'en']);
   for (const [lang, t] of Object.entries(messages)) {
-    assert.equal(detectLanguage([lang]),lang);
-    for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(),lang+' '+field);
-    for (const [,field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field],field);
+    assert.equal(detectLanguage([lang]), lang);
+    for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(), lang + ' ' + field);
+    for (const [, field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field], lang + ' ' + field);
   }
-  assert.equal(detectLanguage(['pl-PL','pt-BR']),'en');
-  assert.equal(detectLanguage(['zh-Hant-CN']),'zh-TW');
-  assert.equal(detectLanguage(['zh-Hans-HK']),'zh-CN');
-  assert.equal(detectLanguage([], 'fr-CA'),'fr');
+  assert.equal(detectLanguage(['da-DK', 'en-US']), 'da');
+  assert.equal(detectLanguage(['en-GB', 'da']), 'en');
+  assert.equal(detectLanguage(['pl-PL', 'da-DK']), 'en');
+  assert.equal(detectLanguage(['zh-TW', 'da']), 'en');
+  assert.equal(detectLanguage([], 'da-DK'), 'da');
+});
+
+test('LAW_META, reviewDue Date.UTC check, and DK Aktieskat vs ASK 17% calculations', () => {
+  assert.equal(calc.LAW_META.region, 'DK');
+  assert.equal(calc.LAW_META.taxYear, '2025-2026');
+  assert.ok(calc.LAW_META.authority && calc.LAW_META.officialUrl && calc.LAW_META.reviewDue);
+  assert.equal(calc.isLawReviewDue(new Date(Date.UTC(2026, 11, 31))), false);
+  assert.equal(calc.isLawReviewDue(new Date(Date.UTC(2027, 0, 1))), true);
+
+  // 2025 single 27% / 42% progression limit (67,500 DKK)
+  const f25Single = calc.calculateFrieShareTax(10_000_000, '2025', false, 0); // 100,000 DKK gain
+  assert.equal(f25Single.lowBaseOre, 6_750_000);
+  assert.equal(f25Single.highBaseOre, 3_250_000);
+  assert.equal(f25Single.lowTaxOre, 1_822_500);
+  assert.equal(f25Single.highTaxOre, 1_365_000);
+  assert.equal(f25Single.totalTaxOre + f25Single.netGainOre, 10_000_000);
+
+  // 2025 married doubled bracket (135,000 DKK)
+  const f25Married = calc.calculateFrieShareTax(10_000_000, '2025', true, 0);
+  assert.equal(f25Married.lowBaseOre, 10_000_000);
+  assert.equal(f25Married.highBaseOre, 0);
+  assert.equal(f25Married.totalTaxOre, 2_700_000);
+
+  // 2026 single & married limits (79,400 / 158,800 DKK)
+  const f26Single = calc.calculateFrieShareTax(10_000_000, '2026', false, 0);
+  assert.equal(f26Single.lowBaseOre, 7_940_000);
+  assert.equal(f26Single.highBaseOre, 2_060_000);
+  assert.equal(f26Single.totalTaxOre + f26Single.netGainOre, 10_000_000);
+
+  // Existing share income consumes 27% bracket
+  const fWithOther = calc.calculateFrieShareTax(2_000_000, '2025', false, 6_750_000);
+  assert.equal(fWithOther.lowBaseOre, 0);
+  assert.equal(fWithOther.highBaseOre, 2_000_000);
+  assert.equal(fWithOther.totalTaxOre, 840_000);
+
+  // ASK 17% exact integer conservation & deposit cap overflow split
+  const ask1 = calc.calculateAskTax(1_234_567, '2025');
+  assert.equal(ask1.taxOre + ask1.netGainOre, 1_234_567);
+
+  const sim25Overflow = calc.simulateComparison({
+    taxYear: '2025',
+    married: false,
+    principalOre: 20_000_000, // 200,000 DKK > 166,200 cap
+    returnBps: 800,
+    years: 10
+  });
+  assert.equal(sim25Overflow.askCapOre, 16_620_000);
+  assert.equal(sim25Overflow.askAllocatedOre, 16_620_000);
+  assert.equal(sim25Overflow.overflowFrieOre, 3_380_000);
+  assert.equal(sim25Overflow.hasOverflow, true);
+  assert.equal(sim25Overflow.horizon.winner, 'ask');
+
+  // Lager mode: cumulative low + high tax equals total tax paid, and bracket base reflects single-year taxable gain
+  const simLager = calc.simulateComparison({
+    taxYear: '2026',
+    married: false,
+    principalOre: 15_000_000,
+    returnBps: 800,
+    years: 10,
+    frieMode: 'lager'
+  });
+  assert.equal(
+    simLager.horizon.frieLowTaxOre + simLager.horizon.frieHighTaxOre,
+    simLager.horizon.frieStrategyTaxOre
+  );
+  assert.ok(simLager.horizon.frieBracketBaseOre < simLager.progressionLimitOre);
+
+  // Danish & English number parsing
+  assert.equal(calc.parseDkkToOre('166.200'), 16_620_000);
+  assert.equal(calc.parseDkkToOre('67.500,50 kr.'), 6_750_050);
+  assert.equal(calc.parseDkkToOre('174,200'), 17_420_000);
 });
 
 test('one portable file with same version and full license', () => {
@@ -107,9 +180,7 @@ test('Help distinguishes browser and installed updates from fixed offline files'
     assert.ok(t.updates.includes(t.checkUpdate) && t.downloadHelp.includes('HTML'));
     assert.ok(t.updates && t.browserUpdates && t.updates !== t.browserUpdates && t.fixedVersion.includes('HTML'));
   }
-  assert.equal(messages['zh-TW'].checkUpdate,'檢查更新並安裝');
   assert.match(page, /<dialog\b(?:(?!<\/dialog>)[\s\S])*id="update"/);
-  assert.match(messages['zh-TW'].fixedVersion, /即使連網也不會自動更新/);
 });
 
 test('a download keeps the blank HTML for the displayed release', async () => {
@@ -200,13 +271,10 @@ test('reserve extra space below the top inset', () => {
   assert.match(css, /--top-gap:\s*[1-9]\d*px/);
 });
 
-test('localized public directory names', t => {
+test('localized public directory names (all 18 languages)', () => {
   const names = JSON.parse(read('tools/directory-names.json'));
-  assert.deepEqual(Object.keys(names).sort(), Object.keys(messages).sort());
-  if (Object.values(names).every(name => name === '')) {
-    return t.skip('Starter only. Fill all 18 names in tools/directory-names.json before publishing.');
-  }
-  validateDirectoryNames(names);
+  assert.equal(Object.keys(names).length, 18);
+  validateDirectoryNames(names, 'dk-aktieskat');
 });
 
 test('browser launches advance independently from installed windows, including offline retries',async()=>{

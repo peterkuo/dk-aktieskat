@@ -1,12 +1,12 @@
 {
-  "name": "dk-aktieskat",
-  "short_name": "dk-aktieskat",
+  "name": "DK Aktieskat vs ASK 17%",
+  "short_name": "DK Aktieskat",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "theme_color": "#1e3a31",
   "icons": [
     {
       "src": "./icons/app-192.png",

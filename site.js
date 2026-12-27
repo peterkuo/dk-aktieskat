@@ -1,8 +1,10 @@
 'use strict';
 
-// Adapt this guard when replacing the counter. Preserve any work in progress.
+// Preserve user edits if non-default simulation parameters are active.
 function canApplyUpdate() {
-  return count === 0;
+  if (typeof hasActiveEdits === 'function') return !hasActiveEdits();
+  if (typeof count === 'number') return count === 0;
+  return true;
 }
 
 const fromWebApps = (typeof window !== 'undefined' && window.__fromWebApps === true) ||
