@@ -113,7 +113,8 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "shareApp": "Share this app"
   },
   "da": {
     "name": "Dansk",
@@ -223,7 +224,8 @@ const messages = {
     "checking": "Tjekker…",
     "latest": "Allerede opdateret.",
     "updated": "Opdatering gemt. Den træder i kraft næste gang du åbner appen.",
-    "updateFailed": "Opdatering mislykkedes. Prøv igen når du er online."
+    "updateFailed": "Opdatering mislykkedes. Prøv igen når du er online.",
+    "shareApp": "Del denne app"
   }
 };
 
