@@ -1,0 +1,2705 @@
+<!doctype html>
+<html lang="en" data-region="DK">
+<head>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#1e3a31">
+  <meta name="description" content="Compare Denmark share income tax (27% / 42%, doubled for spouses) vs Aktiesparekonto (ASK 17% lagerbeskatning, DKK 166,200 / 174,200 cap). 100% local and offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DK Aktieskat vs ASK 17%">
+  <meta property="og:description" content="Compare Danish Aktieindkomstskat (27% / 42%) against Aktiesparekonto (ASK 17% lagerbeskatning) offline.">
+  <title>DK Aktieskat vs ASK 17%</title>
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #eeece3;
+  --ink: #202c25;
+  --ink-muted: #536158;
+  --accent: #1e3a31;
+  --accent-soft: #e6efe9;
+  --accent-ink: #ffffff;
+  --gold: #c9922b;
+  --frie: #4e6357;
+  --warn: #825311;
+  --warn-bg: #fbf0d9;
+  --warn-line: #e4c687;
+  --danger: #942b2b;
+  --danger-bg: #fae9e9;
+  --line: #dad7cc;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 12px;
+  font: 100%/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(8px, 1.4svh, 16px); }
+}
+@media (max-width: 600px) {
+  :root { --top-gap: 8px; }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 8px; }
+}
+
+* { box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media screen {
+  [hidden] { display: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(10px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 74rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.ico {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.brand strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.region-pill {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.meta-ver {
+  flex: 0 0 auto;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .brand { gap: 5px; }
+  .brand strong { font-size: 0.86rem; letter-spacing: -0.02em; }
+  .region-pill { font-size: 0.66rem; padding: 1px 5px; }
+  .meta-ver { font-size: 0.69rem; }
+}
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+button:active { filter: brightness(0.92); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#help {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-weight: 700;
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.review-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn);
+  font-size: 0.86rem;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: var(--radius);
+}
+
+.tabs button {
+  min-height: 44px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.94rem;
+  border-radius: 8px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.panel {
+  display: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.panel.is-active {
+  display: grid;
+}
+
+@media (min-width: 861px) {
+  .tabs { display: none; }
+  #mobileVerdictStrip { display: none; }
+  .workspace {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    gap: 12px;
+  }
+  .panel { display: grid; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 13px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.region-tag {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.field-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hint-inline {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.muted {
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+}
+
+.seg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.seg-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.input-unit {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  padding-inline-end: 10px;
+  min-width: 0;
+}
+
+.input-unit:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(30, 58, 49, 0.14);
+}
+
+.input-unit input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.unit-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  flex: 0 0 auto;
+}
+
+.two-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.two-fields .preset-row {
+  gap: 4px;
+}
+
+.chip-btn {
+  position: relative;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 3px 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.chip-btn::after, .btn-link::after {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
+
+.chip-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.adv-sec {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.adv-sec summary {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 6px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.adv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.panel-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.btn-ghost-danger {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.btn-link {
+  position: relative;
+  min-height: 36px;
+  padding: 4px 10px;
+  background: var(--surface-alt);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.mobile-verdict {
+  gap: 6px;
+  background: linear-gradient(180deg, #fafbf7 0%, var(--surface) 100%);
+  border-color: #c8d6cd;
+}
+
+.mv-top, .hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.winner-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.winner-pill.is-frie {
+  background: #eaece6;
+  color: var(--frie);
+}
+
+.mv-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mv-diff {
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+
+.mv-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.mv-kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.mv-kpis > div {
+  display: grid;
+  gap: 2px;
+}
+
+.mv-kpis span {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.mv-kpis strong {
+  font-size: 0.96rem;
+}
+
+.mv-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 8px;
+}
+
+.hero-headline {
+  display: grid;
+  gap: 4px;
+}
+
+.hero-diff {
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.15;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.overflow-note {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 0.82rem;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.strategy-box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: #fbfaf5;
+  display: grid;
+  gap: 5px;
+}
+
+.strategy-box.is-ask {
+  border-color: #bfd2c6;
+  background: #f6faf7;
+}
+
+.sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sb-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.rate-badge {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.rate-badge.is-ask {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.sb-main {
+  font-size: 1.12rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sb-dl {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 0.78rem;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+}
+
+.sb-dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sb-dl dt {
+  color: var(--ink-muted);
+}
+
+.sb-dl dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .sb-dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .sb-dl > div {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1px;
+  }
+  .sb-dl dt {
+    font-size: 0.72rem;
+  }
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action-row button {
+  flex: 1 1 auto;
+  font-size: 0.86rem;
+}
+
+.viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.swatch.is-ask { background: var(--accent); }
+.swatch.is-tax { background: var(--gold); }
+
+.viz-bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.viz-row {
+  display: grid;
+  gap: 3px;
+}
+
+.viz-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.viz-lbl {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.viz-val {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.svg-bar-wrap {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.comp-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.svg-track { fill: var(--surface-alt); }
+.svg-ask { fill: var(--accent); }
+.svg-frie { fill: var(--frie); }
+.svg-tax { fill: var(--gold); }
+
+.meters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 14px;
+}
+
+@media (max-width: 520px) {
+  .meters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.meter-row {
+  display: grid;
+  gap: 3px;
+}
+
+.meter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.meter-top span:last-child {
+  white-space: nowrap;
+}
+
+.bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.bar-fill.is-ask { background: var(--accent); }
+.bar-fill.is-frie { background: var(--frie); }
+.bar-fill.is-over { background: var(--gold); }
+
+.one-year-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  font-size: 0.82rem;
+}
+
+.sched-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 112px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sched-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.sched-table th, .sched-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sched-table th.num, .sched-table td.num {
+  text-align: right;
+}
+
+.sched-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-alt);
+  font-weight: 700;
+  z-index: 1;
+}
+
+.sched-table tbody tr:last-child td {
+  border-bottom: 0;
+  font-weight: 700;
+  background: #f6faf7;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+dialog {
+  color: inherit;
+  width: min(92vw, 31rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop { background: rgba(32, 44, 37, 0.34); }
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dialog-head h2 { margin: 0; font-size: 1.15rem; }
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0.85rem;
+}
+
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+.lang-row #language { flex: 1 1 auto; min-width: min(8rem, 100%); max-width: 100%; }
+
+.guide-body {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.guide-body h3 { margin: 0; font-size: 0.98rem; }
+.guide-body p { margin: 0; font-size: 0.88rem; line-height: 1.5; }
+
+#offline { display: flex; width: 100%; margin-top: 0.9rem; justify-content: center; }
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#update[hidden] { display: none; }
+#update { width: 100%; margin-top: 0.9rem; padding: 8px 12px; border-radius: 10px; background: var(--surface-alt); }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.9rem; line-height: 1.45; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-muted); }
+#pastVersions a, #allVersions {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface-alt); color: inherit; text-decoration: none;
+  padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#allVersions { width: 100%; margin-top: 4px; }
+
+#toast:not(:popover-open) { display: none; }
+#toast {
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  max-width: min(92vw, 25rem);
+  display: none;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+#toast:popover-open, #toast.show {
+  display: flex;
+  opacity: 1;
+}
+
+.toast-undo {
+  min-width: 44px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1c1a14;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  [hidden] { display: none !important; }
+  body { background: #ffffff; padding: 0; display: block; }
+  main { width: 100%; }
+  .tabs, #help, .mobile-verdict, .preset-row, .panel-actions, .action-row, #toggleScheduleBtn, #toast, dialog {
+    display: none !important;
+  }
+  .workspace {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+  .panel { display: grid !important; }
+  .card { break-inside: avoid; border-color: #bbb; background: #ffffff; }
+  .table-wrap { max-height: none; overflow: visible; }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div class="brand">
+        <strong data-text="appTitle">DK Aktieskat vs ASK 17%</strong>
+        <span class="region-pill" dir="ltr" data-text="regionPill">DK</span>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Rules" aria-haspopup="dialog">?</button>
+    </header>
+
+    <div id="lawReviewBanner" class="review-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4m0 3.2v.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="lawReviewText"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCompare" type="button" role="tab" aria-selected="true" aria-controls="panelInputs" data-text="tabCompare">Compare</button>
+      <button id="tabDetails" type="button" role="tab" aria-selected="false" aria-controls="panelResults" data-text="tabDetails">Breakdown</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelInputs" class="panel is-active" aria-labelledby="tabCompare">
+        <div id="mobileVerdictStrip" class="card mobile-verdict">
+          <div class="mv-top">
+            <span id="mvBadge" class="winner-pill">ASK 17% leads</span>
+            <span id="mvMeta" class="muted num" dir="ltr">10 yr · 8.0%/yr</span>
+          </div>
+          <div class="mv-main">
+            <strong id="mvDiff" class="mv-diff num" dir="ltr">+0 kr.</strong>
+            <span id="mvSub" class="mv-sub"></span>
+          </div>
+          <div class="mv-kpis num">
+            <div><span>ASK 17%</span><strong id="mvAskNet" dir="ltr">0 kr.</strong></div>
+            <div><span>Frie 27/42%</span><strong id="mvFrieNet" dir="ltr">0 kr.</strong></div>
+          </div>
+          <div class="mv-actions">
+            <button id="mobileShareBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-text="share">Share comparison</span>
+            </button>
+            <button id="goDetailsBtn" type="button" class="btn-primary" data-text="tabDetails">Breakdown</button>
+          </div>
+        </div>
+
+        <div class="card inputs-card">
+          <div class="card-head">
+            <h1 class="card-title" data-text="secInputs">Investment &amp; Tax Profile</h1>
+            <span class="region-tag" data-text="regionBanner">Denmark rules (Skattestyrelsen 2025–2026)</span>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="taxYearLabel">Tax year</span>
+            <div class="seg-row" role="group">
+              <button id="year2025Btn" type="button" class="seg-btn" data-year="2025" aria-pressed="false" data-text="taxYear2025">2025 (67.5k / 166.2k)</button>
+              <button id="year2026Btn" type="button" class="seg-btn" data-year="2026" aria-pressed="true" data-text="taxYear2026">2026 (79.4k / 174.2k)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="statusLabel">Filing status</span>
+            <div class="seg-row" role="group">
+              <button id="statusSingleBtn" type="button" class="seg-btn" data-married="false" aria-pressed="true" data-text="statusSingle">Single (1× bracket)</button>
+              <button id="statusMarriedBtn" type="button" class="seg-btn" data-married="true" aria-pressed="false" data-text="statusMarried">Married (2× bracket)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="principalInput" class="field-label" data-text="principalLabel">Investment amount (DKK)</label>
+              <span id="principalHint" class="hint-inline num"></span>
+            </div>
+            <div class="input-unit">
+              <input id="principalInput" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" value="150000">
+              <span class="unit-tag" dir="ltr">DKK</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Preset investment amounts">
+              <button type="button" class="chip-btn" data-principal="50000" dir="ltr">50k</button>
+              <button type="button" class="chip-btn" data-principal="166200" dir="ltr">166.2k</button>
+              <button type="button" class="chip-btn" data-principal="174200" dir="ltr">174.2k</button>
+              <button type="button" class="chip-btn" data-principal="300000" dir="ltr">300k</button>
+            </div>
+          </div>
+
+          <div class="two-fields">
+            <div class="field">
+              <label for="returnInput" class="field-label" data-text="returnLabel">Annual return (%)</label>
+              <div class="input-unit">
+                <input id="returnInput" type="number" inputmode="decimal" step="0.5" min="-50" max="50" size="1" dir="ltr" value="8">
+                <span class="unit-tag" dir="ltr">%</span>
+              </div>
+              <div class="preset-row" role="group" aria-label="Return presets">
+                <button type="button" class="chip-btn" data-return="5" dir="ltr">5%</button>
+                <button type="button" class="chip-btn" data-return="8" dir="ltr">8%</button>
+                <button type="button" class="chip-btn" data-return="10" dir="ltr">10%</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="yearsInput" class="field-label" data-text="yearsLabel">Horizon (years)</label>
+              <div class="input-unit">
+                <input id="yearsInput" type="number" inputmode="numeric" step="1" min="1" max="30" size="1" dir="ltr" value="10">
+                <span class="unit-tag" dir="ltr">yr</span>
+              </div>
+              <div class="preset-row" role="group" aria-label="Horizon presets">
+                <button type="button" class="chip-btn" data-years="1" dir="ltr">1y</button>
+                <button type="button" class="chip-btn" data-years="5" dir="ltr">5y</button>
+                <button type="button" class="chip-btn" data-years="10" dir="ltr">10y</button>
+                <button type="button" class="chip-btn" data-years="20" dir="ltr">20y</button>
+              </div>
+            </div>
+          </div>
+
+          <details id="advancedSec" class="adv-sec">
+            <summary data-text="advancedSummary">Advanced parameters &amp; exemptions</summary>
+            <div class="adv-body">
+              <div class="field">
+                <label for="otherIncomeInput" class="field-label" data-text="otherIncomeLabel">Other share income this year (DKK)</label>
+                <div class="input-unit">
+                  <input id="otherIncomeInput" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" value="0">
+                  <span class="unit-tag" dir="ltr">DKK</span>
+                </div>
+                <small class="muted" data-text="otherIncomeHint"></small>
+              </div>
+
+              <div class="field">
+                <label for="usedAskInput" class="field-label" data-text="usedAskLabel">Existing ASK net deposits used (DKK)</label>
+                <div class="input-unit">
+                  <input id="usedAskInput" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" value="0">
+                  <span class="unit-tag" dir="ltr">DKK</span>
+                </div>
+                <small class="muted" data-text="usedAskHint"></small>
+              </div>
+
+              <div class="field">
+                <span class="field-label" data-text="frieModeLabel">Frie midler taxation</span>
+                <div class="seg-row" role="group">
+                  <button id="frieRealBtn" type="button" class="seg-btn" data-friemode="realisation" aria-pressed="true" data-text="frieModeRealisation">Realisation (tax at sale)</button>
+                  <button id="frieLagerBtn" type="button" class="seg-btn" data-friemode="lager" aria-pressed="false" data-text="frieModeLager">Lager (annual mark-to-market)</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="panel-actions">
+            <button id="loadSampleBtn" type="button" class="btn-secondary" data-text="loadSample">Load sample</button>
+            <button id="resetBtn" type="button" class="btn-ghost-danger" data-text="reset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelResults" class="panel" aria-labelledby="tabDetails">
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-top">
+            <span id="winnerBadge" class="winner-pill">ASK 17% leads</span>
+            <span id="heroMeta" class="muted num" dir="ltr">10 yr · 8.0%/yr · 2026 rules</span>
+          </div>
+          <div class="hero-headline">
+            <output id="heroDiff" class="hero-diff num" dir="ltr">+0 kr.</output>
+            <p id="heroSub" class="hero-sub"></p>
+          </div>
+          <p id="overflowNote" class="overflow-note" hidden></p>
+
+          <div class="compare-grid">
+            <div class="strategy-box is-ask">
+              <div class="sb-head">
+                <span id="askBoxTitle" class="sb-title" data-text="cardAskTitle">Max ASK (17% lager)</span>
+                <span class="rate-badge is-ask" dir="ltr">17%</span>
+              </div>
+              <div class="sb-main num" id="askNetOut" dir="ltr">0 kr.</div>
+              <dl class="sb-dl num">
+                <div><dt data-text="lblNetGain">Net gain</dt><dd id="askNetGainOut" dir="ltr">0 kr.</dd></div>
+                <div><dt data-text="lblTotalTax">Total tax paid</dt><dd id="askTaxOut" dir="ltr">0 kr.</dd></div>
+                <div><dt data-text="lblEffRate">Eff. tax on gain</dt><dd id="askEffOut" dir="ltr">0.0%</dd></div>
+              </dl>
+            </div>
+
+            <div class="strategy-box is-frie">
+              <div class="sb-head">
+                <span class="sb-title" data-text="cardFrieTitle">100% Frie midler (27% / 42%)</span>
+                <span class="rate-badge" dir="ltr">27/42%</span>
+              </div>
+              <div class="sb-main num" id="frieNetOut" dir="ltr">0 kr.</div>
+              <dl class="sb-dl num">
+                <div><dt data-text="lblNetGain">Net gain</dt><dd id="frieNetGainOut" dir="ltr">0 kr.</dd></div>
+                <div><dt data-text="lblTotalTax">Total tax paid</dt><dd id="frieTaxOut" dir="ltr">0 kr.</dd></div>
+                <div><dt data-text="lblEffRate">Eff. tax on gain</dt><dd id="frieEffOut" dir="ltr">0.0%</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-text="share">Share comparison</span>
+            </button>
+            <button id="copySummaryBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span data-text="copySummary">Copy summary</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span data-text="printA4">Print A4</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-secondary">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-text="exportCsv">Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card breakdown-card">
+          <div class="viz-head">
+            <h2 id="barChartTitle" class="card-subtitle">After-tax breakdown</h2>
+            <div class="legend">
+              <span><i class="swatch is-ask"></i><span data-text="legendNet">Principal + Net gain</span></span>
+              <span><i class="swatch is-tax"></i><span data-text="legendTax">Tax paid</span></span>
+            </div>
+          </div>
+
+          <div class="viz-bars">
+            <div class="viz-row">
+              <div class="viz-row-head">
+                <span class="viz-lbl">ASK 17%</span>
+                <strong id="svgAskVal" class="viz-val num" dir="ltr"></strong>
+              </div>
+              <div class="svg-bar-wrap">
+                <svg class="comp-svg" viewBox="0 0 560 14" preserveAspectRatio="none" role="img" aria-label="ASK 17% tax bar">
+                  <rect x="0" y="0" width="560" height="14" class="svg-track"/>
+                  <rect id="svgAskNet" x="0" y="0" width="400" height="14" class="svg-ask"/>
+                  <rect id="svgAskTax" x="400" y="0" width="60" height="14" class="svg-tax"/>
+                </svg>
+              </div>
+            </div>
+            <div class="viz-row">
+              <div class="viz-row-head">
+                <span class="viz-lbl">Frie 27/42%</span>
+                <strong id="svgFrieVal" class="viz-val num" dir="ltr"></strong>
+              </div>
+              <div class="svg-bar-wrap">
+                <svg class="comp-svg" viewBox="0 0 560 14" preserveAspectRatio="none" role="img" aria-label="Frie 27/42% tax bar">
+                  <rect x="0" y="0" width="560" height="14" class="svg-track"/>
+                  <rect id="svgFrieNet" x="0" y="0" width="370" height="14" class="svg-frie"/>
+                  <rect id="svgFrieTax" x="370" y="0" width="90" height="14" class="svg-tax"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="meters">
+            <div class="meter-row">
+              <div class="meter-top">
+                <span id="askCapLabel">ASK deposit cap</span>
+                <span id="askCapMeta" class="num" dir="ltr">0 / 174.200 kr.</span>
+              </div>
+              <div class="bar-track" aria-hidden="true"><div id="askCapBar" class="bar-fill is-ask"></div></div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-top">
+                <span id="bracketLabel">27% bracket</span>
+                <span id="bracketMeta" class="num" dir="ltr">0 / 79.400 kr.</span>
+              </div>
+              <div class="bar-track" aria-hidden="true"><div id="bracketBar" class="bar-fill is-frie"></div></div>
+              <small id="bracketSplit" class="muted num"></small>
+            </div>
+          </div>
+
+          <div class="one-year-strip">
+            <strong id="oneYearTitle"></strong>
+            <span id="oneYearText" class="num"></span>
+          </div>
+        </div>
+
+        <div class="card schedule-card">
+          <div class="sched-head">
+            <h2 class="card-subtitle" data-text="scheduleTitle">Year-by-year net projection</h2>
+            <button id="toggleScheduleBtn" type="button" class="btn-link" data-text="toggleAllYears">Show all years</button>
+          </div>
+          <div class="table-wrap">
+            <table class="sched-table">
+              <thead>
+                <tr>
+                  <th data-text="colYear">Year</th>
+                  <th class="num" data-text="colGross">Pre-tax</th>
+                  <th class="num" data-text="colAsk">Max ASK net</th>
+                  <th class="num" data-text="colFrie">Frie net</th>
+                  <th class="num" data-text="colDiff">ASK edge</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <p id="disclaimerInline" class="disclaimer" data-text="disclaimerInline"></p>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <div class="guide-body">
+      <h3 data-text="guideTitle">Denmark Share Tax Guide (2025–2026)</h3>
+      <p data-text="guideRule1"></p>
+      <p data-text="guideRule2"></p>
+      <p class="disclaimer" data-text="guideDisclaimer"></p>
+    </div>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=dk-aktieskat&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// (A)-class Denmark-specific app: UI supports Danish (da) + English (en) in Beta.
+// Unsupported primary browser languages fall back strictly to English per webapp-kit/languages.md.
+const APP_LANGS = Object.freeze(['da', 'en']);
+
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "DK Aktieskat vs ASK 17%",
+    "regionPill": "DK",
+    "regionBanner": "Denmark rules (Skattestyrelsen 2025–2026)",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Rules",
+    "close": "Close",
+    "reviewBanner": "Tax year review due ({due}): verify latest rates & caps at skat.dk. Calculator remains open for reference.",
+    "tabCompare": "Compare",
+    "tabDetails": "Breakdown",
+    "secInputs": "Investment & Tax Profile",
+    "taxYearLabel": "Tax year",
+    "taxYear2025": "2025 (67.5k / 166.2k)",
+    "taxYear2026": "2026 (79.4k / 174.2k)",
+    "statusLabel": "Filing status",
+    "statusSingle": "Single (1× bracket)",
+    "statusMarried": "Married (2× bracket)",
+    "principalLabel": "Investment amount (DKK)",
+    "principalHint": "ASK cap {cap} · Remaining room {rem}",
+    "returnLabel": "Annual return (%)",
+    "yearsLabel": "Horizon (years)",
+    "advancedSummary": "Advanced parameters & exemptions",
+    "otherIncomeLabel": "Other share income this year (DKK)",
+    "otherIncomeHint": "Dividends or realized gains already using your 27% bracket.",
+    "usedAskLabel": "Existing ASK net deposits used (DKK)",
+    "usedAskHint": "Reduces remaining ASK deposit room under the annual cap.",
+    "frieModeLabel": "Frie midler taxation",
+    "frieModeRealisation": "Realisation (tax at sale)",
+    "frieModeLager": "Lager (annual mark-to-market)",
+    "loadSample": "Load sample",
+    "reset": "Reset",
+    "resetDone": "Reset to defaults.",
+    "sampleLoaded": "Loaded DKK 220,000 couple example.",
+    "undo": "Undo",
+    "verdictWinnerAsk": "ASK 17% leads",
+    "verdictWinnerFrie": "Frie midler leads",
+    "verdictWinnerTie": "Equal after tax",
+    "verdictMeta": "{years} yr · {rate}%/yr · {year} rules",
+    "verdictSubAsk": "Max ASK saves {diff} after tax vs putting everything in a normal depot.",
+    "verdictSubFrie": "Frie midler leads by {diff} after tax (deferral benefit beats annual 17% drag).",
+    "verdictSubTie": "Both accounts yield the same net amount under these inputs.",
+    "verdictOverflow": "Exceeds ASK cap by {over}: Strategy A puts {ask} in ASK and {over} in Frie midler.",
+    "cardAskTitle": "Max ASK (17% lager)",
+    "cardAskMixed": "Max ASK + Overflow Frie",
+    "cardFrieTitle": "100% Frie midler (27% / 42%)",
+    "lblNetValue": "After-tax value",
+    "lblTotalTax": "Total tax paid",
+    "lblEffRate": "Eff. tax on gain",
+    "lblNetGain": "Net gain",
+    "barChartTitle": "After-tax breakdown ({years} yr · pre-tax {gross})",
+    "legendNet": "Principal + Net gain",
+    "legendTax": "Tax paid",
+    "meterTitle": "Caps & 27% / 42% bracket usage",
+    "askCapMeter": "ASK cap",
+    "bracketMeter": "27% limit",
+    "bracketBreakdown": "27% tax: {low} · 42% tax: {high}",
+    "oneYearTitle": "1-year single-period tax comparison (on {gain} gain)",
+    "oneYearText": "ASK 17%: {askTax} ({askPct}%) vs Frie midler: {frieTax} ({friePct}%)",
+    "scheduleTitle": "Year-by-year net projection",
+    "colYear": "Year",
+    "colGross": "Pre-tax",
+    "colAsk": "Max ASK net",
+    "colFrie": "Frie net",
+    "colDiff": "ASK edge",
+    "toggleAllYears": "Show all years",
+    "toggleKeyYears": "Show key milestones",
+    "share": "Share comparison",
+    "shareCopied": "Comparison summary & link copied.",
+    "shareFailed": "Unable to share or copy link.",
+    "copySummary": "Copy summary",
+    "copied": "Summary copied.",
+    "copyFailed": "Copy failed. Please copy from screen.",
+    "printA4": "Print A4",
+    "exportCsv": "Export CSV",
+    "csvExported": "CSV exported.",
+    "disclaimerInline": "Reference estimate only (100% local on device). Not official tax, legal, or financial advice. Based on Denmark Skattestyrelsen 2025–2026 rules.",
+    "guideTitle": "Denmark Share Tax Guide (2025–2026)",
+    "guideRule1": "Aktieindkomst (Frie midler): 27% up to DKK 67,500 (2025) / DKK 79,400 (2026) for singles, and 42% above. Spouses share unused 27% room (doubled to DKK 135,000 in 2025 / DKK 158,800 in 2026). Standard shares follow realisationsbeskatning (taxed upon sale).",
+    "guideRule2": "Aktiesparekonto (ASK): Flat 17% tax under lagerbeskatning (annual mark-to-market on Dec 31, losses carry forward inside ASK). Net deposit cap is DKK 166,200 (2025) / DKK 174,200 (2026). You may deposit cash to cover the annual ASK tax bill.",
+    "guideDisclaimer": "Disclaimer: Local simulation only for reference; not official tax, legal, or investment advice. Verify thresholds and your personal tax position with Skattestyrelsen (skat.dk) or a certified advisor.",
+    "shareTextTemplate": "DK Aktieskat vs ASK 17%: {winner} ({diff}) · {principal}, {rate}%/yr, {years} yr ({year} rules)",
+    "summaryTemplate": "DK Aktieskat vs ASK 17% ({year} · {status})\nPrincipal: {principal} · Return: {rate}%/yr · Horizon: {years} yr\nPre-tax value: {gross}\nMax ASK (17% lager): {askNet} net (tax {askTax}, eff. {askPct}%)\nFrie midler (27%/42%): {frieNet} net (tax {frieTax}, eff. {friePct}%)\nResult: {winner} ({diff})",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  },
+  "da": {
+    "name": "Dansk",
+    "appTitle": "DK Aktieskat vs ASK 17%",
+    "regionPill": "DK",
+    "regionBanner": "Danske skatteregler (Skattestyrelsen 2025–2026)",
+    "language": "Sprog",
+    "auto": "Automatisk",
+    "help": "Hjælp & Regler",
+    "close": "Luk",
+    "reviewBanner": "Årligt regelcheck ({due}): Bekræft gældende satser og lofter på skat.dk. Beregneren er fortsat åben.",
+    "tabCompare": "Sammenlign",
+    "tabDetails": "Detaljer",
+    "secInputs": "Investering & Skatteprofil",
+    "taxYearLabel": "Indkomstår",
+    "taxYear2025": "2025 (67,5t / 166,2t)",
+    "taxYear2026": "2026 (79,4t / 174,2t)",
+    "statusLabel": "Civilstand",
+    "statusSingle": "Enlig (1× grænse)",
+    "statusMarried": "Gift (2× grænse)",
+    "principalLabel": "Investeringsbeløb (kr.)",
+    "principalHint": "ASK-loft {cap} · Resterende plads {rem}",
+    "returnLabel": "Årligt afkast (%)",
+    "yearsLabel": "Tidshorisont (år)",
+    "advancedSummary": "Avancerede forhold & særregler",
+    "otherIncomeLabel": "Øvrig aktieindkomst i år (kr.)",
+    "otherIncomeHint": "Udbytte eller realiseret gevinst, der allerede bruger af 27%-grænsen.",
+    "usedAskLabel": "Allerede indskudt på ASK (kr.)",
+    "usedAskHint": "Reducerer dit resterende indskudsloft på aktiesparekontoen.",
+    "frieModeLabel": "Beskatning i frit depot",
+    "frieModeRealisation": "Realisation (skat ved salg)",
+    "frieModeLager": "Lager (årlig beskatning)",
+    "loadSample": "Indlæs eksempel",
+    "reset": "Nulstil",
+    "resetDone": "Nulstillet til standard.",
+    "sampleLoaded": "Eksempel for ægtepar (220.000 kr.) indlæst.",
+    "undo": "Fortryd",
+    "verdictWinnerAsk": "ASK 17% fører",
+    "verdictWinnerFrie": "Frit depot fører",
+    "verdictWinnerTie": "Ens efter skat",
+    "verdictMeta": "{years} år · {rate}%/år · {year}-regler",
+    "verdictSubAsk": "Maks. ASK sparer {diff} efter skat sammenlignet med frit depot.",
+    "verdictSubFrie": "Frit depot giver {diff} mere efter skat (udskudt realisationsskat opvejer 17% lagerskat).",
+    "verdictSubTie": "Begge kontotyper giver samme beløb efter skat med disse tal.",
+    "verdictOverflow": "Overstiger ASK-loftet med {over}: Strategi A placerer {ask} på ASK og {over} i frit depot.",
+    "cardAskTitle": "Maks. ASK (17% lager)",
+    "cardAskMixed": "Maks. ASK + Frit depot",
+    "cardFrieTitle": "100% Frit depot (27% / 42%)",
+    "lblNetValue": "Værdi efter skat",
+    "lblTotalTax": "Samlet skat",
+    "lblEffRate": "Eff. skat af afkast",
+    "lblNetGain": "Nettoafkast",
+    "barChartTitle": "Fordeling efter skat ({years} år · før skat {gross})",
+    "legendNet": "Indskud + Nettoafkast",
+    "legendTax": "Betalt skat",
+    "meterTitle": "Udnyttelse af ASK-loft & 27%-grænse",
+    "askCapMeter": "ASK-loft",
+    "bracketMeter": "27%-grænse",
+    "bracketBreakdown": "27%-skat: {low} · 42%-skat: {high}",
+    "oneYearTitle": "1-års skattesammenligning (af {gain} afkast)",
+    "oneYearText": "ASK 17%: {askTax} ({askPct}%) vs Frit depot: {frieTax} ({friePct}%)",
+    "scheduleTitle": "År-for-år udvikling efter skat",
+    "colYear": "År",
+    "colGross": "Før skat",
+    "colAsk": "Maks. ASK",
+    "colFrie": "Frit depot",
+    "colDiff": "ASK-fordel",
+    "toggleAllYears": "Vis alle år",
+    "toggleKeyYears": "Vis nøgleår",
+    "share": "Del sammenligning",
+    "shareCopied": "Resumé og link kopieret.",
+    "shareFailed": "Kunne ikke dele eller kopiere link.",
+    "copySummary": "Kopiér resumé",
+    "copied": "Resumé kopieret.",
+    "copyFailed": "Kunne ikke kopiere. Markér og kopiér fra skærmen.",
+    "printA4": "Udskriv A4",
+    "exportCsv": "Eksportér CSV",
+    "csvExported": "CSV eksporteret.",
+    "disclaimerInline": "Kun vejledende lokal beregning (100% på din enhed). Ikke officiel skatte-, juridisk eller finansiel rådgivning. Baseret på Skattestyrelsens regler 2025–2026.",
+    "guideTitle": "Danske regler for aktieskat (2025–2026)",
+    "guideRule1": "Aktieindkomst (Frit depot): 27% op til 67.500 kr. (2025) / 79.400 kr. (2026) for enlige, og 42% over grænsen. Ægtefæller deler uudnyttet bundfradrag (dobbelte grænser: 135.000 kr. i 2025 / 158.800 kr. i 2026). Almindelige aktier beskattes typisk efter realisationsprincippet.",
+    "guideRule2": "Aktiesparekonto (ASK): Fast 17% lagerskat hvert år pr. 31. december (tab fremføres i kontoen). Indskudsloftet er 166.200 kr. (2025) / 174.200 kr. (2026). Du må altid indbetale ekstra kontanter til at dække den årlige ASK-skat.",
+    "guideDisclaimer": "Ansvarsfraskrivelse: Udelukkende vejledende lokal simulering; ikke officiel skatte-, juridisk eller investeringsrådgivning. Bekræft altid satser og din årsopgørelse hos Skattestyrelsen (skat.dk) eller revisor.",
+    "shareTextTemplate": "DK Aktieskat vs ASK 17%: {winner} ({diff}) · {principal}, {rate}%/år, {years} år ({year}-regler)",
+    "summaryTemplate": "DK Aktieskat vs ASK 17% ({year} · {status})\nIndskud: {principal} · Afkast: {rate}%/år · Horisont: {years} år\nFør skat: {gross}\nMaks. ASK (17% lager): {askNet} netto (skat {askTax}, eff. {askPct}%)\nFrit depot (27%/42%): {frieNet} netto (skat {frieTax}, eff. {friePct}%)\nResultat: {winner} ({diff})",
+    "moreApps": "Flere apps fra TaiOne ↗",
+    "moreAppsAria": "Flere apps fra TaiOne (åbner i ny fane)",
+    "pastTitle": "Versionshistorik",
+    "pastCurrent": "Nuværende version",
+    "pastHint": "Åbn en fast version i en ny fane med separate indstillinger, eller hent dens HTML-fil. Din nuværende app ændres ikke.",
+    "openPast": "Åbn",
+    "savePast": "Hent",
+    "pastAll": "Vis alle versioner",
+    "pastLoading": "Indlæser…",
+    "pastEmpty": "Ingen tidligere versioner tilgængelige.",
+    "pastUnavailable": "Opret forbindelse til internettet, og åbn versionshistorikken igen.",
+    "installApple": "I Safari: tryk på Del → Føj til hjemmeskærm → Tilføj.",
+    "installAndroid": "I Chrome: åbn menuen ⋮, og vælg Installer eller Føj til startskærm. Følg vejledningen.",
+    "download": "Hent offline-HTML",
+    "browserUpdates": "Din browser tjekker for opdateringer, når du åbner denne side.",
+    "updates": "Vælg “Tjek for opdateringer og installer” for at opdatere den installerede app. Den nye version træder i kraft næste gang du åbner appen.",
+    "downloadHelp": "Gem den aktuelle version som en offline HTML-fil. Dette opdaterer ikke den installerede app. Hent igen for en nyere version.",
+    "fixedVersion": "HTML-filen opdaterer aldrig sig selv, heller ikke online. Hent den igen for en nyere version.",
+    "author": "TaiOne lyder som Taiwan. Hvis disse små værktøjer gør din hverdag lidt lettere, håber jeg, de bringer Taiwan lidt tættere på dit hjerte.",
+    "feedback": "Rapportér fejl / forslag / ønske",
+    "checkUpdate": "Tjek for opdateringer og installer",
+    "checking": "Tjekker…",
+    "latest": "Allerede opdateret.",
+    "updated": "Opdatering gemt. Den træder i kraft næste gang du åbner appen.",
+    "updateFailed": "Opdatering mislykkedes. Prøv igen når du er online."
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { APP_LANGS, messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Denmark Share Income Tax (Aktieindkomstskat: 27% / 42%, doubled for spouses)
+// vs Aktiesparekonto (ASK: 17% lagerbeskatning, deposit cap).
+// All monetary amounts are represented in integer øre (1 DKK = 100 øre) for zero rounding drift.
+
+const LAW_META = Object.freeze({
+  region: 'DK',
+  taxYear: '2025-2026',
+  effectiveFrom: '2025-01-01',
+  reviewDue: '2026-12-31',
+  authority: 'Skattestyrelsen (skat.dk)',
+  officialUrl: 'https://skat.dk/borger/aktier-og-andre-vaerdipapirer/aktiesparekonto'
+});
+
+const TAX_YEAR_RULES = Object.freeze({
+  '2025': Object.freeze({
+    year: '2025',
+    askRatePct: 17,
+    askCapOre: 16_620_000,                  // 166.200,00 DKK
+    lowRatePct: 27,
+    highRatePct: 42,
+    progressionLimitSingleOre: 6_750_000,   // 67.500,00 DKK
+    progressionLimitMarriedOre: 13_500_000  // 135.000,00 DKK
+  }),
+  '2026': Object.freeze({
+    year: '2026',
+    askRatePct: 17,
+    askCapOre: 17_420_000,                  // 174.200,00 DKK
+    lowRatePct: 27,
+    highRatePct: 42,
+    progressionLimitSingleOre: 7_940_000,   // 79.400,00 DKK
+    progressionLimitMarriedOre: 15_880_000  // 158.800,00 DKK
+  })
+});
+
+const MAX_ORE = 10_000_000_000; // 100,000,000.00 DKK
+const MAX_RETURN_BPS = 5000;     // 50.00%
+const MIN_RETURN_BPS = -5000;    // -50.00%
+const MAX_YEARS = 30;
+
+function parseIsoUtcMs(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
+  if (!m) return NaN;
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function isLawReviewDue(nowInput = new Date()) {
+  const now = nowInput instanceof Date ? nowInput : new Date(nowInput);
+  if (Number.isNaN(now.getTime())) return false;
+  const todayUtcMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const dueUtcMs = parseIsoUtcMs(LAW_META.reviewDue);
+  if (!Number.isFinite(dueUtcMs)) return false;
+  return todayUtcMs > dueUtcMs;
+}
+
+function clampOre(val, fallback = 0) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_ORE, Math.max(0, Math.round(n)));
+}
+
+function parseDkkToOre(raw) {
+  if (typeof raw === 'number') return clampOre(raw * 100, 0);
+  const cleaned = String(raw ?? '').replace(/(?:kr\.?|dkk|\s)/gi, '').trim();
+  if (!cleaned) return 0;
+  const lastDot = cleaned.lastIndexOf('.');
+  const lastComma = cleaned.lastIndexOf(',');
+  let normalized = cleaned;
+  if (lastComma > lastDot && lastDot !== -1) {
+    // e.g. 67.500,50 (Danish format)
+    normalized = cleaned.replaceAll('.', '').replace(',', '.');
+  } else if (lastDot > lastComma && lastComma !== -1) {
+    // e.g. 67,500.50 (English format)
+    normalized = cleaned.replaceAll(',', '');
+  } else if (lastComma !== -1) {
+    // Only commas: 174,200 (thousands) vs 67500,50 (decimal)
+    normalized = /^\d{1,3}(,\d{3})+$/.test(cleaned)
+      ? cleaned.replaceAll(',', '')
+      : cleaned.replace(',', '.');
+  } else if (lastDot !== -1) {
+    // Only dots: 166.200 (Danish thousands) vs 67500.50 (decimal)
+    normalized = /^\d{1,3}(\.\d{3})+$/.test(cleaned)
+      ? cleaned.replaceAll('.', '')
+      : cleaned;
+  }
+  const num = Number.parseFloat(normalized);
+  if (!Number.isFinite(num) || num < 0) return 0;
+  return clampOre(num * 100, 0);
+}
+
+function clampReturnBps(val, fallback = 800) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_RETURN_BPS, Math.max(MIN_RETURN_BPS, Math.round(n)));
+}
+
+function clampYears(val, fallback = 10) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_YEARS, Math.max(1, Math.round(n)));
+}
+
+function normalizeConfig(input = {}) {
+  const taxYear = Object.hasOwn(TAX_YEAR_RULES, String(input.taxYear)) ? String(input.taxYear) : '2026';
+  const married = Boolean(input.married);
+  const principalOre = clampOre(input.principalOre, 15_000_000); // 150,000 DKK default
+  const returnBps = clampReturnBps(input.returnBps, 800);        // 8.00%
+  const years = clampYears(input.years, 10);
+  const otherIncomeOre = clampOre(input.otherIncomeOre, 0);
+  const usedAskOre = clampOre(input.usedAskOre, 0);
+  const frieMode = input.frieMode === 'lager' ? 'lager' : 'realisation';
+  return {
+    taxYear,
+    married,
+    principalOre,
+    returnBps,
+    years,
+    otherIncomeOre,
+    usedAskOre,
+    frieMode
+  };
+}
+
+function calculateFrieShareTax(gainOre, taxYear = '2026', married = false, existingShareIncomeOre = 0) {
+  const rules = TAX_YEAR_RULES[Object.hasOwn(TAX_YEAR_RULES, String(taxYear)) ? String(taxYear) : '2026'];
+  const limitOre = married ? rules.progressionLimitMarriedOre : rules.progressionLimitSingleOre;
+  const gain = Math.round(Number(gainOre) || 0);
+  const existing = Math.max(0, Math.round(Number(existingShareIncomeOre) || 0));
+
+  if (gain <= 0) {
+    return {
+      limitOre,
+      remainingLowBracketOre: Math.max(0, limitOre - existing),
+      lowBaseOre: 0,
+      highBaseOre: 0,
+      lowTaxOre: 0,
+      highTaxOre: 0,
+      totalTaxOre: 0,
+      netGainOre: gain,
+      effectiveRatePct: 0
+    };
+  }
+
+  const remainingLowBracketOre = Math.max(0, limitOre - existing);
+  const lowBaseOre = Math.min(gain, remainingLowBracketOre);
+  const highBaseOre = gain - lowBaseOre;
+  const lowTaxOre = Math.round((lowBaseOre * rules.lowRatePct) / 100);
+  const highTaxOre = Math.round((highBaseOre * rules.highRatePct) / 100);
+  const totalTaxOre = lowTaxOre + highTaxOre;
+  const netGainOre = gain - totalTaxOre;
+
+  return {
+    limitOre,
+    remainingLowBracketOre,
+    lowBaseOre,
+    highBaseOre,
+    lowTaxOre,
+    highTaxOre,
+    totalTaxOre,
+    netGainOre,
+    effectiveRatePct: gain > 0 ? (totalTaxOre / gain) * 100 : 0
+  };
+}
+
+function calculateAskTax(gainOre, taxYear = '2026') {
+  const rules = TAX_YEAR_RULES[Object.hasOwn(TAX_YEAR_RULES, String(taxYear)) ? String(taxYear) : '2026'];
+  const gain = Math.round(Number(gainOre) || 0);
+  if (gain <= 0) {
+    return { taxOre: 0, netGainOre: gain, effectiveRatePct: 0 };
+  }
+  const taxOre = Math.round((gain * rules.askRatePct) / 100);
+  return {
+    taxOre,
+    netGainOre: gain - taxOre,
+    effectiveRatePct: (taxOre / gain) * 100
+  };
+}
+
+function simulateComparison(rawInput = {}) {
+  const cfg = normalizeConfig(rawInput);
+  const rules = TAX_YEAR_RULES[cfg.taxYear];
+  const remainingAskCapOre = Math.max(0, rules.askCapOre - cfg.usedAskOre);
+  const askAllocatedOre = Math.min(cfg.principalOre, remainingAskCapOre);
+  const overflowFrieOre = cfg.principalOre - askAllocatedOre;
+  const progressionLimitOre = cfg.married ? rules.progressionLimitMarriedOre : rules.progressionLimitSingleOre;
+  const rate = cfg.returnBps / 10_000;
+
+  // Strategy A: Max ASK (17% annual lagerbeskatning) + Overflow in Frie Midler
+  let askBalOre = askAllocatedOre;
+  let askCarryLossOre = 0; // ASK negative returns carry forward inside ASK
+  let askCumulativeTaxOre = 0;
+
+  let overBalOre = overflowFrieOre;
+  let overCostBasisOre = overflowFrieOre;
+  let overLagerCarryLossOre = 0;
+  let overCumulativeLagerTaxOre = 0;
+
+  // Strategy B: 100% Frie Midler
+  let allFrieBalOre = cfg.principalOre;
+  const allFrieCostBasisOre = cfg.principalOre;
+  let allFrieLagerCarryLossOre = 0;
+  let allFrieCumulativeLagerTaxOre = 0;
+  let allFrieCumulativeLowTaxOre = 0;
+  let allFrieCumulativeHighTaxOre = 0;
+  let allFrieLastTaxableGainOre = 0;
+
+  // Pre-tax benchmark
+  let grossBalOre = cfg.principalOre;
+
+  const schedule = [];
+  let oneYear = null;
+
+  for (let y = 1; y <= cfg.years; y++) {
+    grossBalOre = Math.max(0, Math.round(grossBalOre * (1 + rate)));
+
+    // 1) ASK portion (annual lagerbeskatning at 17%, loss carryforward)
+    const askBeforeReturnOre = askBalOre;
+    const askYearGrossGainOre = Math.round(askBeforeReturnOre * rate);
+    let askYearTaxOre = 0;
+    if (askYearGrossGainOre >= 0) {
+      const taxableAskOre = Math.max(0, askYearGrossGainOre - askCarryLossOre);
+      askCarryLossOre = Math.max(0, askCarryLossOre - askYearGrossGainOre);
+      askYearTaxOre = Math.round((taxableAskOre * rules.askRatePct) / 100);
+    } else {
+      askCarryLossOre += Math.abs(askYearGrossGainOre);
+    }
+    askBalOre = Math.max(0, askBeforeReturnOre + askYearGrossGainOre - askYearTaxOre);
+    askCumulativeTaxOre += askYearTaxOre;
+
+    // 2) Overflow Frie portion (if principal > remainingAskCap)
+    const overBeforeOre = overBalOre;
+    const overYearGainOre = Math.round(overBeforeOre * rate);
+    let overYearLagerTaxOre = 0;
+    if (cfg.frieMode === 'lager' && overBalOre > 0) {
+      if (overYearGainOre >= 0) {
+        const taxableOverOre = Math.max(0, overYearGainOre - overLagerCarryLossOre);
+        overLagerCarryLossOre = Math.max(0, overLagerCarryLossOre - overYearGainOre);
+        overYearLagerTaxOre = calculateFrieShareTax(taxableOverOre, cfg.taxYear, cfg.married, cfg.otherIncomeOre).totalTaxOre;
+      } else {
+        overLagerCarryLossOre += Math.abs(overYearGainOre);
+      }
+      overBalOre = Math.max(0, overBeforeOre + overYearGainOre - overYearLagerTaxOre);
+      overCumulativeLagerTaxOre += overYearLagerTaxOre;
+    } else {
+      overBalOre = Math.max(0, overBeforeOre + overYearGainOre);
+    }
+
+    // Strategy A exit snapshot at year y
+    let stratAExitTaxOre = 0;
+    let stratAExitLowTaxOre = 0;
+    let stratAExitHighTaxOre = 0;
+    if (cfg.frieMode === 'realisation' && overflowFrieOre > 0) {
+      const overGain = overBalOre - overCostBasisOre;
+      const taxInfo = calculateFrieShareTax(overGain, cfg.taxYear, cfg.married, cfg.otherIncomeOre);
+      stratAExitTaxOre = taxInfo.totalTaxOre;
+      stratAExitLowTaxOre = taxInfo.lowTaxOre;
+      stratAExitHighTaxOre = taxInfo.highTaxOre;
+    }
+    const stratAFinalNetOre = askBalOre + (overBalOre - stratAExitTaxOre);
+    const stratATotalTaxOre = askCumulativeTaxOre + overCumulativeLagerTaxOre + stratAExitTaxOre;
+
+    // 3) All-Frie Strategy B
+    const allBeforeOre = allFrieBalOre;
+    const allYearGainOre = Math.round(allBeforeOre * rate);
+    let allYearLagerTaxOre = 0;
+    let allYearLagerLowTaxOre = 0;
+    let allYearLagerHighTaxOre = 0;
+    if (cfg.frieMode === 'lager') {
+      if (allYearGainOre >= 0) {
+        const taxableAllOre = Math.max(0, allYearGainOre - allFrieLagerCarryLossOre);
+        allFrieLagerCarryLossOre = Math.max(0, allFrieLagerCarryLossOre - allYearGainOre);
+        allFrieLastTaxableGainOre = taxableAllOre;
+        const taxInfo = calculateFrieShareTax(taxableAllOre, cfg.taxYear, cfg.married, cfg.otherIncomeOre);
+        allYearLagerTaxOre = taxInfo.totalTaxOre;
+        allYearLagerLowTaxOre = taxInfo.lowTaxOre;
+        allYearLagerHighTaxOre = taxInfo.highTaxOre;
+      } else {
+        allFrieLagerCarryLossOre += Math.abs(allYearGainOre);
+        allFrieLastTaxableGainOre = 0;
+      }
+      allFrieBalOre = Math.max(0, allBeforeOre + allYearGainOre - allYearLagerTaxOre);
+      allFrieCumulativeLagerTaxOre += allYearLagerTaxOre;
+      allFrieCumulativeLowTaxOre += allYearLagerLowTaxOre;
+      allFrieCumulativeHighTaxOre += allYearLagerHighTaxOre;
+    } else {
+      allFrieBalOre = Math.max(0, allBeforeOre + allYearGainOre);
+    }
+
+    let stratBExitInfo = {
+      lowBaseOre: 0,
+      highBaseOre: 0,
+      lowTaxOre: 0,
+      highTaxOre: 0,
+      totalTaxOre: 0
+    };
+    if (cfg.frieMode === 'realisation') {
+      const totalGain = allFrieBalOre - allFrieCostBasisOre;
+      stratBExitInfo = calculateFrieShareTax(totalGain, cfg.taxYear, cfg.married, cfg.otherIncomeOre);
+    }
+    const stratBFinalNetOre = allFrieBalOre - stratBExitInfo.totalTaxOre;
+    const stratBTotalTaxOre = allFrieCumulativeLagerTaxOre + stratBExitInfo.totalTaxOre;
+
+    const advantageAskOre = stratAFinalNetOre - stratBFinalNetOre;
+
+    const row = {
+      year: y,
+      grossFinalOre: grossBalOre,
+      askStrategyNetOre: stratAFinalNetOre,
+      askStrategyTaxOre: stratATotalTaxOre,
+      askBucketNetOre: askBalOre,
+      askBucketTaxOre: askCumulativeTaxOre,
+      overflowBucketNetOre: overBalOre - stratAExitTaxOre,
+      overflowBucketTaxOre: overCumulativeLagerTaxOre + stratAExitTaxOre,
+      frieStrategyNetOre: stratBFinalNetOre,
+      frieStrategyTaxOre: stratBTotalTaxOre,
+      frieLowTaxOre: cfg.frieMode === 'realisation' ? stratBExitInfo.lowTaxOre : allFrieCumulativeLowTaxOre,
+      frieHighTaxOre: cfg.frieMode === 'realisation' ? stratBExitInfo.highTaxOre : allFrieCumulativeHighTaxOre,
+      frieLowBaseOre: stratBExitInfo.lowBaseOre,
+      frieHighBaseOre: stratBExitInfo.highBaseOre,
+      frieBracketBaseOre: cfg.frieMode === 'realisation' ? Math.max(0, allFrieBalOre - allFrieCostBasisOre) : allFrieLastTaxableGainOre,
+      overflowLowTaxOre: stratAExitLowTaxOre,
+      overflowHighTaxOre: stratAExitHighTaxOre,
+      advantageAskOre
+    };
+    schedule.push(row);
+
+    if (y === 1) {
+      const year1GrossGainOre = grossBalOre - cfg.principalOre;
+      const askOneYear = calculateAskTax(year1GrossGainOre, cfg.taxYear);
+      const frieOneYear = calculateFrieShareTax(year1GrossGainOre, cfg.taxYear, cfg.married, cfg.otherIncomeOre);
+      oneYear = {
+        grossGainOre: year1GrossGainOre,
+        askTaxOre: askOneYear.taxOre,
+        askNetGainOre: askOneYear.netGainOre,
+        askEffectivePct: askOneYear.effectiveRatePct,
+        frieTaxOre: frieOneYear.totalTaxOre,
+        frieLowBaseOre: frieOneYear.lowBaseOre,
+        frieHighBaseOre: frieOneYear.highBaseOre,
+        frieLowTaxOre: frieOneYear.lowTaxOre,
+        frieHighTaxOre: frieOneYear.highTaxOre,
+        frieNetGainOre: frieOneYear.netGainOre,
+        frieEffectivePct: frieOneYear.effectiveRatePct,
+        advantageAskOre: askOneYear.netGainOre - frieOneYear.netGainOre
+      };
+    }
+  }
+
+  const finalRow = schedule[schedule.length - 1];
+  const grossGainOre = finalRow.grossFinalOre - cfg.principalOre;
+  const askNetGainOre = finalRow.askStrategyNetOre - cfg.principalOre;
+  const frieNetGainOre = finalRow.frieStrategyNetOre - cfg.principalOre;
+
+  let winner = 'tie';
+  if (finalRow.advantageAskOre > 0) winner = 'ask';
+  else if (finalRow.advantageAskOre < 0) winner = 'frie';
+
+  const askEffectiveOnGainPct = grossGainOre > 0
+    ? ((grossGainOre - askNetGainOre) / grossGainOre) * 100
+    : 0;
+  const frieEffectiveOnGainPct = grossGainOre > 0
+    ? ((grossGainOre - frieNetGainOre) / grossGainOre) * 100
+    : 0;
+
+  return {
+    lawMeta: LAW_META,
+    reviewDue: isLawReviewDue(),
+    config: cfg,
+    rules,
+    progressionLimitOre,
+    askCapOre: rules.askCapOre,
+    remainingAskCapOre,
+    askAllocatedOre,
+    overflowFrieOre,
+    hasOverflow: overflowFrieOre > 0,
+    oneYear,
+    horizon: {
+      years: cfg.years,
+      grossFinalOre: finalRow.grossFinalOre,
+      grossGainOre,
+      askStrategyNetOre: finalRow.askStrategyNetOre,
+      askStrategyTaxOre: finalRow.askStrategyTaxOre,
+      askNetGainOre,
+      askBucketNetOre: finalRow.askBucketNetOre,
+      askBucketTaxOre: finalRow.askBucketTaxOre,
+      overflowBucketNetOre: finalRow.overflowBucketNetOre,
+      overflowBucketTaxOre: finalRow.overflowBucketTaxOre,
+      askEffectiveOnGainPct,
+      frieStrategyNetOre: finalRow.frieStrategyNetOre,
+      frieStrategyTaxOre: finalRow.frieStrategyTaxOre,
+      frieNetGainOre,
+      frieLowTaxOre: finalRow.frieLowTaxOre,
+      frieHighTaxOre: finalRow.frieHighTaxOre,
+      frieLowBaseOre: finalRow.frieLowBaseOre,
+      frieHighBaseOre: finalRow.frieHighBaseOre,
+      frieBracketBaseOre: finalRow.frieBracketBaseOre,
+      frieEffectiveOnGainPct,
+      advantageAskOre: finalRow.advantageAskOre,
+      winner
+    },
+    schedule
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    LAW_META,
+    TAX_YEAR_RULES,
+    MAX_ORE,
+    parseIsoUtcMs,
+    isLawReviewDue,
+    clampOre,
+    parseDkkToOre,
+    clampReturnBps,
+    clampYears,
+    normalizeConfig,
+    calculateFrieShareTax,
+    calculateAskTax,
+    simulateComparison
+  };
+}
+</script>
+<script>
+'use strict';
+
+(() => {
+  const el = id => document.getElementById(id);
+  const STORAGE_KEY = 'dk-aktieskat.state.v1';
+  const LANG_KEY = 'dk-aktieskat.language';
+
+  const DEFAULT_INPUT = Object.freeze({
+    taxYear: '2026',
+    married: false,
+    principalOre: 15_000_000, // 150,000 DKK
+    returnBps: 800,           // 8.0%
+    years: 10,
+    otherIncomeOre: 0,
+    usedAskOre: 0,
+    frieMode: 'realisation'
+  });
+
+  const SAMPLE_INPUT = Object.freeze({
+    taxYear: '2025',
+    married: true,
+    principalOre: 22_000_000, // 220,000 DKK (exceeds 166,200 DKK ASK cap)
+    returnBps: 850,           // 8.5%
+    years: 12,
+    otherIncomeOre: 4_000_000,
+    usedAskOre: 0,
+    frieMode: 'realisation'
+  });
+
+  let state = loadInitialState();
+  let showAllSchedule = false;
+  let undoSnapshot = null;
+  let toastTimer = 0;
+
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  const toastText = el('toastText');
+  const toastUndo = el('toastUndo');
+
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem('archive:dk-aktieskat:v001:' + LANG_KEY)); } catch {}
+
+  function currentLang() {
+    return choice || detectLanguage(navigator.languages, navigator.language);
+  }
+
+  function hasNonDefaultEdits() {
+    return (
+      state.taxYear !== DEFAULT_INPUT.taxYear ||
+      state.married !== DEFAULT_INPUT.married ||
+      state.principalOre !== DEFAULT_INPUT.principalOre ||
+      state.returnBps !== DEFAULT_INPUT.returnBps ||
+      state.years !== DEFAULT_INPUT.years ||
+      state.otherIncomeOre !== DEFAULT_INPUT.otherIncomeOre ||
+      state.usedAskOre !== DEFAULT_INPUT.usedAskOre ||
+      state.frieMode !== DEFAULT_INPUT.frieMode
+    );
+  }
+  globalThis.hasActiveEdits = hasNonDefaultEdits;
+
+  function showToast(message, options = {}) {
+    if (!toast || !toastText) return;
+    clearTimeout(toastTimer);
+    toastText.textContent = String(message ?? '');
+    if (options.canUndo && toastUndo) {
+      toastUndo.hidden = false;
+    } else if (toastUndo) {
+      toastUndo.hidden = true;
+    }
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    const ms = options.durationMs ?? (options.canUndo ? 4200 : 1800);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      if (toastUndo) toastUndo.hidden = true;
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+    }, ms);
+  }
+
+  function parseHashState() {
+    const rawHash = String(location.hash || '');
+    if (!rawHash.startsWith('#s=')) return null;
+    const parts = rawHash.slice(3).split('.');
+    if (parts.length < 8) return null;
+    return normalizeConfig({
+      taxYear: parts[0],
+      married: parts[1] === '1',
+      principalOre: Number(parts[2]),
+      returnBps: Number(parts[3]),
+      years: Number(parts[4]),
+      otherIncomeOre: Number(parts[5]),
+      usedAskOre: Number(parts[6]),
+      frieMode: parts[7] === 'l' ? 'lager' : 'realisation'
+    });
+  }
+
+  function encodeHashState(cfg) {
+    return '#s=' + [
+      cfg.taxYear,
+      cfg.married ? '1' : '0',
+      cfg.principalOre,
+      cfg.returnBps,
+      cfg.years,
+      cfg.otherIncomeOre,
+      cfg.usedAskOre,
+      cfg.frieMode === 'lager' ? 'l' : 'r'
+    ].join('.');
+  }
+
+  function loadInitialState() {
+    const fromHash = parseHashState();
+    if (fromHash) return fromHash;
+    try {
+      const raw = localStorage.getItem('archive:dk-aktieskat:v001:' + STORAGE_KEY);
+      if (!raw) return normalizeConfig(DEFAULT_INPUT);
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return normalizeConfig(DEFAULT_INPUT);
+      return normalizeConfig(parsed);
+    } catch {
+      return normalizeConfig(DEFAULT_INPUT);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem('archive:dk-aktieskat:v001:' + STORAGE_KEY, JSON.stringify({ schemaVersion: 1, ...state }));
+    } catch {
+      // Ignore storage restrictions cleanly.
+    }
+  }
+
+  function formatDkk(ore, lang = currentLang(), showDecimals = false) {
+    const dkk = ore / 100;
+    const decimals = showDecimals ? 2 : 0;
+    try {
+      const formatted = new Intl.NumberFormat(lang === 'da' ? 'da-DK' : 'en-GB', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(Math.round(dkk));
+      return lang === 'da' ? `${formatted} kr.` : `DKK ${formatted}`;
+    } catch {
+      const rounded = Math.round(dkk);
+      return lang === 'da' ? `${rounded} kr.` : `DKK ${rounded}`;
+    }
+  }
+
+  function formatSignedDkk(ore, lang = currentLang()) {
+    const sign = ore > 0 ? '+' : ore < 0 ? '−' : '';
+    return sign + formatDkk(Math.abs(ore), lang);
+  }
+
+  function formatPct(pct, lang = currentLang()) {
+    const fixed = Number(pct || 0).toFixed(1);
+    return lang === 'da' ? fixed.replace('.', ',') + '%' : fixed + '%';
+  }
+
+  function syncInputsFromState() {
+    el('principalInput').value = String(Math.round(state.principalOre / 100));
+    el('returnInput').value = String(+(state.returnBps / 100).toFixed(2));
+    el('yearsInput').value = String(state.years);
+    el('otherIncomeInput').value = String(Math.round(state.otherIncomeOre / 100));
+    el('usedAskInput').value = String(Math.round(state.usedAskOre / 100));
+  }
+
+  function formatTpl(template, vars) {
+    let out = String(template || '');
+    for (const [k, v] of Object.entries(vars)) {
+      out = out.replaceAll('{' + k + '}', String(v));
+    }
+    return out;
+  }
+
+  function buildVerdictTexts(sim, t, lang) {
+    const h = sim.horizon;
+    const rateStr = (sim.config.returnBps / 100).toFixed(1);
+    const meta = formatTpl(t.verdictMeta, {
+      years: h.years,
+      rate: lang === 'da' ? rateStr.replace('.', ',') : rateStr,
+      year: sim.config.taxYear
+    });
+    const absDiff = formatDkk(Math.abs(h.advantageAskOre), lang);
+    let winnerLabel = t.verdictWinnerTie;
+    let subText = t.verdictSubTie;
+    if (h.winner === 'ask') {
+      winnerLabel = t.verdictWinnerAsk;
+      subText = formatTpl(t.verdictSubAsk, { diff: absDiff });
+    } else if (h.winner === 'frie') {
+      winnerLabel = t.verdictWinnerFrie;
+      subText = formatTpl(t.verdictSubFrie, { diff: absDiff });
+    }
+    return { meta, winnerLabel, subText, diffText: formatSignedDkk(h.advantageAskOre, lang) };
+  }
+
+  function render() {
+    const lang = currentLang();
+    const t = messages[lang];
+    const sim = simulateComparison(state);
+    state = sim.config;
+    const h = sim.horizon;
+    const v = buildVerdictTexts(sim, t, lang);
+
+    // Review-due yellow banner (R130)
+    const banner = el('lawReviewBanner');
+    if (sim.reviewDue) {
+      el('lawReviewText').textContent = formatTpl(t.reviewBanner, { due: LAW_META.reviewDue });
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+
+    // Active segmented states
+    el('year2025Btn').setAttribute('aria-pressed', String(state.taxYear === '2025'));
+    el('year2026Btn').setAttribute('aria-pressed', String(state.taxYear === '2026'));
+    el('statusSingleBtn').setAttribute('aria-pressed', String(!state.married));
+    el('statusMarriedBtn').setAttribute('aria-pressed', String(state.married));
+    el('frieRealBtn').setAttribute('aria-pressed', String(state.frieMode === 'realisation'));
+    el('frieLagerBtn').setAttribute('aria-pressed', String(state.frieMode === 'lager'));
+
+    for (const btn of document.querySelectorAll('[data-principal]')) {
+      btn.classList.toggle('is-active', Number(btn.dataset.principal) * 100 === state.principalOre);
+    }
+    for (const btn of document.querySelectorAll('[data-return]')) {
+      btn.classList.toggle('is-active', Math.round(Number(btn.dataset.return) * 100) === state.returnBps);
+    }
+    for (const btn of document.querySelectorAll('[data-years]')) {
+      btn.classList.toggle('is-active', Number(btn.dataset.years) === state.years);
+    }
+
+    el('principalHint').textContent = formatTpl(t.principalHint, {
+      cap: formatDkk(sim.askCapOre, lang),
+      rem: formatDkk(sim.remainingAskCapOre, lang)
+    });
+
+    // Mobile & Desktop Hero Verdict
+    const mvBadge = el('mvBadge');
+    const winBadge = el('winnerBadge');
+    mvBadge.textContent = v.winnerLabel;
+    winBadge.textContent = v.winnerLabel;
+    mvBadge.classList.toggle('is-frie', h.winner === 'frie');
+    winBadge.classList.toggle('is-frie', h.winner === 'frie');
+
+    el('mvMeta').textContent = v.meta;
+    el('heroMeta').textContent = v.meta;
+    el('mvDiff').textContent = v.diffText;
+    el('heroDiff').textContent = v.diffText;
+    el('mvSub').textContent = v.subText;
+    el('heroSub').textContent = v.subText;
+    el('mvAskNet').textContent = formatDkk(h.askStrategyNetOre, lang);
+    el('mvFrieNet').textContent = formatDkk(h.frieStrategyNetOre, lang);
+
+    const overflowNote = el('overflowNote');
+    if (sim.hasOverflow) {
+      overflowNote.textContent = formatTpl(t.verdictOverflow, {
+        over: formatDkk(sim.overflowFrieOre, lang),
+        ask: formatDkk(sim.askAllocatedOre, lang)
+      });
+      overflowNote.hidden = false;
+      el('askBoxTitle').textContent = t.cardAskMixed;
+    } else {
+      overflowNote.hidden = true;
+      el('askBoxTitle').textContent = t.cardAskTitle;
+    }
+
+    // Strategy boxes
+    el('askNetOut').textContent = formatDkk(h.askStrategyNetOre, lang);
+    el('askNetGainOut').textContent = formatDkk(h.askNetGainOre, lang);
+    el('askTaxOut').textContent = formatDkk(h.askStrategyTaxOre, lang);
+    el('askEffOut').textContent = formatPct(h.askEffectiveOnGainPct, lang);
+
+    el('frieNetOut').textContent = formatDkk(h.frieStrategyNetOre, lang);
+    el('frieNetGainOut').textContent = formatDkk(h.frieNetGainOre, lang);
+    el('frieTaxOut').textContent = formatDkk(h.frieStrategyTaxOre, lang);
+    el('frieEffOut').textContent = formatPct(h.frieEffectiveOnGainPct, lang);
+
+    // SVG Stacked Bar Chart
+    el('barChartTitle').textContent = formatTpl(t.barChartTitle, {
+      years: h.years,
+      gross: formatDkk(h.grossFinalOre, lang)
+    });
+    const maxScale = Math.max(1, h.grossFinalOre, h.askStrategyNetOre + h.askStrategyTaxOre, h.frieStrategyNetOre + h.frieStrategyTaxOre);
+    const trackW = 560;
+    const askNetW = Math.max(0, Math.round((h.askStrategyNetOre / maxScale) * trackW));
+    const askTaxW = Math.max(0, Math.min(trackW - askNetW, Math.round((h.askStrategyTaxOre / maxScale) * trackW)));
+    const frieNetW = Math.max(0, Math.round((h.frieStrategyNetOre / maxScale) * trackW));
+    const frieTaxW = Math.max(0, Math.min(trackW - frieNetW, Math.round((h.frieStrategyTaxOre / maxScale) * trackW)));
+
+    el('svgAskNet').setAttribute('width', String(askNetW));
+    el('svgAskTax').setAttribute('x', String(askNetW));
+    el('svgAskTax').setAttribute('width', String(askTaxW));
+    el('svgAskVal').textContent = formatDkk(h.askStrategyNetOre, lang);
+
+    el('svgFrieNet').setAttribute('width', String(frieNetW));
+    el('svgFrieTax').setAttribute('x', String(frieNetW));
+    el('svgFrieTax').setAttribute('width', String(frieTaxW));
+    el('svgFrieVal').textContent = formatDkk(h.frieStrategyNetOre, lang);
+
+    // Meters
+    el('askCapLabel').textContent = formatTpl(t.askCapMeter, { cap: formatDkk(sim.askCapOre, lang) });
+    const askCombinedOre = state.usedAskOre + state.principalOre;
+    el('askCapMeta').textContent = `${formatDkk(askCombinedOre, lang)} / ${formatDkk(sim.askCapOre, lang)}`;
+    const askPct = sim.askCapOre > 0 ? Math.min(100, Math.round((askCombinedOre / sim.askCapOre) * 100)) : 100;
+    const askBar = el('askCapBar');
+    askBar.style.width = askPct + '%';
+    askBar.classList.toggle('is-over', sim.hasOverflow || askCombinedOre > sim.askCapOre);
+
+    el('bracketLabel').textContent = formatTpl(t.bracketMeter, { limit: formatDkk(sim.progressionLimitOre, lang) });
+    const frieTaxableGain = Math.max(0, h.frieBracketBaseOre);
+    const totalUsedBracket = state.otherIncomeOre + frieTaxableGain;
+    el('bracketMeta').textContent = `${formatDkk(totalUsedBracket, lang)} / ${formatDkk(sim.progressionLimitOre, lang)}`;
+    const bracketPct = sim.progressionLimitOre > 0 ? Math.min(100, Math.round((totalUsedBracket / sim.progressionLimitOre) * 100)) : 100;
+    const bracketBar = el('bracketBar');
+    bracketBar.style.width = bracketPct + '%';
+    bracketBar.classList.toggle('is-over', totalUsedBracket > sim.progressionLimitOre);
+    el('bracketSplit').textContent = formatTpl(t.bracketBreakdown, {
+      low: formatDkk(h.frieLowTaxOre, lang),
+      high: formatDkk(h.frieHighTaxOre, lang)
+    });
+
+    // 1-year snapshot
+    const y1 = sim.oneYear;
+    el('oneYearTitle').textContent = formatTpl(t.oneYearTitle, { gain: formatDkk(y1.grossGainOre, lang) });
+    el('oneYearText').textContent = formatTpl(t.oneYearText, {
+      askTax: formatDkk(y1.askTaxOre, lang),
+      askPct: formatPct(y1.askEffectivePct, lang).replace('%', ''),
+      frieTax: formatDkk(y1.frieTaxOre, lang),
+      friePct: formatPct(y1.frieEffectivePct, lang).replace('%', '')
+    });
+
+    // Year-by-year schedule (compact 4 milestones on desktop/default so table stays above the fold)
+    const rows = sim.schedule;
+    let visibleRows = rows;
+    if (!showAllSchedule && rows.length > 4) {
+      const picks = new Set([1, Math.max(2, Math.round(rows.length * 0.5)), rows.length]);
+      visibleRows = rows.filter(r => picks.has(r.year));
+    }
+    const tbody = el('scheduleBody');
+    tbody.textContent = '';
+    for (const r of visibleRows) {
+      const tr = document.createElement('tr');
+      const cells = [
+        String(r.year),
+        formatDkk(r.grossFinalOre, lang),
+        formatDkk(r.askStrategyNetOre, lang),
+        formatDkk(r.frieStrategyNetOre, lang),
+        formatSignedDkk(r.advantageAskOre, lang)
+      ];
+      cells.forEach((val, idx) => {
+        const td = document.createElement('td');
+        if (idx > 0) td.className = 'num';
+        td.textContent = val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+    const toggleBtn = el('toggleScheduleBtn');
+    toggleBtn.hidden = rows.length <= 4;
+    toggleBtn.textContent = showAllSchedule ? t.toggleKeyYears : t.toggleAllYears;
+  }
+
+  function translate() {
+    const code = currentLang();
+    const t = messages[code];
+    document.documentElement.lang = code;
+    document.documentElement.dir = 'ltr';
+    document.title = t.appTitle;
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) {
+      const node = el(id);
+      if (node) node.setAttribute('aria-label', t[id]);
+    }
+    for (const node of document.querySelectorAll('[data-text]')) {
+      const key = node.dataset.text;
+      if (Object.hasOwn(t, key)) node.textContent = t[key];
+    }
+    const moreApps = el('moreApps');
+    if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'dk-aktieskat', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    render();
+  }
+
+  function switchTab(target) {
+    const showDetails = target === 'details';
+    el('tabCompare').setAttribute('aria-selected', String(!showDetails));
+    el('tabDetails').setAttribute('aria-selected', String(showDetails));
+    el('panelInputs').classList.toggle('is-active', !showDetails);
+    el('panelResults').classList.toggle('is-active', showDetails);
+  }
+
+  function updateAndSave(patch) {
+    state = normalizeConfig({ ...state, ...patch });
+    saveState();
+    render();
+  }
+
+  function buildShareSummary(sim, lang, includeUrl = true) {
+    const t = messages[lang];
+    const h = sim.horizon;
+    const v = buildVerdictTexts(sim, t, lang);
+    const rateStr = (sim.config.returnBps / 100).toFixed(1);
+    const text = formatTpl(t.shareTextTemplate, {
+      winner: v.winnerLabel,
+      diff: v.diffText,
+      principal: formatDkk(sim.config.principalOre, lang),
+      rate: lang === 'da' ? rateStr.replace('.', ',') : rateStr,
+      years: h.years,
+      year: sim.config.taxYear
+    });
+    if (!includeUrl) return text;
+    const base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+    const hash = encodeHashState(sim.config);
+    return base ? `${text} — ${base}${hash}` : text;
+  }
+
+  function buildDetailedSummary(sim, lang) {
+    const t = messages[lang];
+    const h = sim.horizon;
+    const v = buildVerdictTexts(sim, t, lang);
+    const rateStr = (sim.config.returnBps / 100).toFixed(1);
+    return formatTpl(t.summaryTemplate, {
+      year: sim.config.taxYear,
+      status: sim.config.married ? t.statusMarried : t.statusSingle,
+      principal: formatDkk(sim.config.principalOre, lang),
+      rate: lang === 'da' ? rateStr.replace('.', ',') : rateStr,
+      years: h.years,
+      gross: formatDkk(h.grossFinalOre, lang),
+      askNet: formatDkk(h.askStrategyNetOre, lang),
+      askTax: formatDkk(h.askStrategyTaxOre, lang),
+      askPct: formatPct(h.askEffectiveOnGainPct, lang).replace('%', ''),
+      frieNet: formatDkk(h.frieStrategyNetOre, lang),
+      frieTax: formatDkk(h.frieStrategyTaxOre, lang),
+      friePct: formatPct(h.frieEffectiveOnGainPct, lang).replace('%', ''),
+      winner: v.winnerLabel,
+      diff: v.diffText
+    });
+  }
+
+  async function copyWithFallback(text, okMsg, failMsg) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+        return true;
+      } catch {
+        // Fall through to execCommand fallback (e.g. file:// offline.html).
+      }
+    }
+    try {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      showToast(ok ? okMsg : failMsg);
+      return ok;
+    } catch {
+      showToast(failMsg);
+      return false;
+    }
+  }
+
+  async function handleShare() {
+    const lang = currentLang();
+    const t = messages[lang];
+    const sim = simulateComparison(state);
+    const hash = encodeHashState(sim.config);
+    const shareUrl = /^https?:$/.test(location.protocol) ? location.origin + location.pathname + hash : '';
+    const line = buildShareSummary(sim, lang, false);
+    const full = buildShareSummary(sim, lang, true);
+
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(shareUrl ? { title: document.title, text: line, url: shareUrl } : { title: document.title, text: line });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyWithFallback(full, t.shareCopied, t.shareFailed);
+  }
+
+  function escapeCsvCell(val) {
+    const s = String(val ?? '');
+    const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+    if (/[",\r\n]/.test(safe)) return '"' + safe.replaceAll('"', '""') + '"';
+    return safe;
+  }
+
+  function exportCsv() {
+    const lang = currentLang();
+    const t = messages[lang];
+    const sim = simulateComparison(state);
+    const header = [t.colYear, t.colGross, t.colAsk, t.colFrie, t.colDiff].map(escapeCsvCell).join(',');
+    const lines = [header];
+    for (const r of sim.schedule) {
+      lines.push([
+        r.year,
+        Math.round(r.grossFinalOre / 100),
+        Math.round(r.askStrategyNetOre / 100),
+        Math.round(r.frieStrategyNetOre / 100),
+        Math.round(r.advantageAskOre / 100)
+      ].map(escapeCsvCell).join(','));
+    }
+    const csv = '\uFEFF' + lines.join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', `dk-aktieskat-${sim.config.taxYear}.csv`);
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(t.csvExported);
+  }
+
+  // Initialization & Listeners
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem('archive:dk-aktieskat:v001:' + LANG_KEY, choice);
+      else localStorage.removeItem('archive:dk-aktieskat:v001:' + LANG_KEY);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+  el('help').onclick = () => dialog.showModal();
+
+  el('tabCompare').onclick = () => switchTab('compare');
+  el('tabDetails').onclick = () => switchTab('details');
+  el('goDetailsBtn').onclick = () => switchTab('details');
+
+  el('year2025Btn').onclick = () => updateAndSave({ taxYear: '2025' });
+  el('year2026Btn').onclick = () => updateAndSave({ taxYear: '2026' });
+  el('statusSingleBtn').onclick = () => updateAndSave({ married: false });
+  el('statusMarriedBtn').onclick = () => updateAndSave({ married: true });
+  el('frieRealBtn').onclick = () => updateAndSave({ frieMode: 'realisation' });
+  el('frieLagerBtn').onclick = () => updateAndSave({ frieMode: 'lager' });
+
+  el('principalInput').addEventListener('input', e => {
+    updateAndSave({ principalOre: parseDkkToOre(e.target.value) });
+  });
+  el('returnInput').addEventListener('input', e => {
+    const val = Number.parseFloat(e.target.value);
+    updateAndSave({ returnBps: Number.isFinite(val) ? Math.round(val * 100) : 0 });
+  });
+  el('yearsInput').addEventListener('input', e => {
+    updateAndSave({ years: clampYears(e.target.value, 1) });
+  });
+  el('otherIncomeInput').addEventListener('input', e => {
+    updateAndSave({ otherIncomeOre: parseDkkToOre(e.target.value) });
+  });
+  el('usedAskInput').addEventListener('input', e => {
+    updateAndSave({ usedAskOre: parseDkkToOre(e.target.value) });
+  });
+
+  for (const btn of document.querySelectorAll('[data-principal]')) {
+    btn.onclick = () => {
+      const val = Number(btn.dataset.principal);
+      updateAndSave({ principalOre: clampOre(val * 100, 0) });
+      syncInputsFromState();
+    };
+  }
+  for (const btn of document.querySelectorAll('[data-return]')) {
+    btn.onclick = () => {
+      const val = Number(btn.dataset.return);
+      updateAndSave({ returnBps: clampReturnBps(val * 100, 800) });
+      syncInputsFromState();
+    };
+  }
+  for (const btn of document.querySelectorAll('[data-years]')) {
+    btn.onclick = () => {
+      const val = Number(btn.dataset.years);
+      updateAndSave({ years: clampYears(val, 10) });
+      syncInputsFromState();
+    };
+  }
+
+  el('loadSampleBtn').onclick = () => {
+    const t = messages[currentLang()];
+    undoSnapshot = { ...state };
+    state = normalizeConfig(SAMPLE_INPUT);
+    saveState();
+    syncInputsFromState();
+    render();
+    showToast(t.sampleLoaded, { canUndo: true });
+  };
+
+  el('resetBtn').onclick = () => {
+    const t = messages[currentLang()];
+    undoSnapshot = { ...state };
+    state = normalizeConfig(DEFAULT_INPUT);
+    saveState();
+    syncInputsFromState();
+    render();
+    showToast(t.resetDone, { canUndo: true });
+  };
+
+  toastUndo.onclick = () => {
+    if (!undoSnapshot) return;
+    state = normalizeConfig(undoSnapshot);
+    undoSnapshot = null;
+    saveState();
+    syncInputsFromState();
+    render();
+    toast.classList.remove('show');
+    toastUndo.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  };
+
+  el('shareBtn').onclick = handleShare;
+  el('mobileShareBtn').onclick = handleShare;
+  el('copySummaryBtn').onclick = () => {
+    const lang = currentLang();
+    const t = messages[lang];
+    copyWithFallback(buildDetailedSummary(simulateComparison(state), lang), t.copied, t.copyFailed);
+  };
+  el('printBtn').onclick = () => window.print();
+  el('exportCsvBtn').onclick = exportCsv;
+  el('toggleScheduleBtn').onclick = () => {
+    showAllSchedule = !showAllSchedule;
+    render();
+  };
+
+  syncInputsFromState();
+  translate();
+})();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'dk-aktieskat-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
